@@ -46,6 +46,11 @@ Benji's own past ads (the quality bar): gift list, notification, search bar, hid
    before: a new format, a new kind of hook, a new tone (funny, sweet, chaotic, ASMR-quiet, POV, text-only, "storytime",
    duet-style reaction, countdown "X days to Christmas", challenge, myth vs fact), a new length, a new look. The scores
    decide what stays: winners get more versions, losers get dropped.
+   Balance (Benji, Dec 8: "try new things to find new winners but also go off past winners"): of the 3 short videos,
+   at least 1 builds on a proven winner (a new version of the best-scoring format/hook: new jokes, her/him swap, new look,
+   new audio), at least 1 is a brand-new idea, and 1 is spun from today's research (on top of a winning format when it
+   fits). Keep a "Winners" list at the top of `ideas.md` (best formats, hooks, audio, cover frames, photo styles) and
+   update it whenever the 48-hour scores come in. Benji's past best: the gift-list notes format (1.2K views).
 9. Photo ads (Benji, Dec 8): 1 photo post a day as an experiment: single images or carousels (Instagram 1080x1350;
    TikTok photo mode 1080x1920, several images; Facebook). Make them like the kit's hook pages: an HTML page in the kit
    style (copy a template in `site/` or start from the game's own screens/recordings) screenshotted with Playwright, e.g.
