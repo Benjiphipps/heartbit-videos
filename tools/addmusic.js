@@ -7,8 +7,11 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 
-const [inp, song = "christmas", out] = process.argv.slice(2);
-const dur = parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", inp]).toString());
+const [inp, song0 = "christmas", out0] = process.argv.slice(2);
+const song = inp === "--track" ? process.argv[3] : song0, out = inp === "--track" ? process.argv[5] : out0;
+// node addmusic.js --track <song> <seconds> <out.m4a>  writes the soundtrack alone (for the video kit's addaudio)
+const TRACK = inp === "--track";
+const dur = TRACK ? parseFloat(process.argv[4]) : parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", inp]).toString());
 
 const SONGS_SRC = `
 var POP = "E5 - G5 - C6 - B5 A5 G5 - D5 - G5 A5 B5 - A5 - E5 - A5 C6 B5 A5 F5 - A5 - C6 - A5 - E5 G5 E5 C5 E5 G5 C6 - D6 - B5 - G5 - B5 D6 C6 - A5 - F5 A5 C6 F6 E6 D6 C6 B5 A5 G5 F5 D5 " +
@@ -62,6 +65,10 @@ var SONGS = {
   await b.close();
   const wav = path.join(os.tmpdir(), `hb_music_${process.pid}.wav`);
   fs.writeFileSync(wav, Buffer.from(b64, "base64"));
+  if (TRACK) {
+    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", wav, "-af", "loudnorm=I=-16:TP=-1.5", "-c:a", "aac", "-b:a", "192k", "-t", String(dur), out]);
+    fs.unlinkSync(wav); console.log("track", out); return;
+  }
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", inp, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
     "-af", `loudnorm=I=-16:TP=-1.5,afade=t=out:st=${Math.max(0, dur - 1.2).toFixed(2)}:d=1.2`, "-c:a", "aac", "-b:a", "128k", "-t", String(dur), "-movflags", "+faststart", out]);
   fs.unlinkSync(wav);
