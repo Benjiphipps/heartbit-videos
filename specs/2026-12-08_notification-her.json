@@ -1,7 +1,0 @@
-{"name":"2026-12-08_notification-her","out":"/home/claude/heartbit-videos/2026-12-08_notification-her.mp4","gpDir":"/tmp/claude-0/s/141632034840/scratchpad/vid/gp_her","scenes":[
-{"hook":{"type":"notification","date":"Friday, December 25","time":"7:02","app":"Heartbit","from":"Sam","body":"sent you a game ♥ Tap to play","caption":"the notification that'll make her<br>cry on christmas morning","at":1.0,"tapAt":3.6},"dur":4.4},
-{"gp":"title","from":0,"dur":2.4,"caption":"a game about the two of you"},
-{"gp":"level1","from":0,"dur":3.0,"caption":"every memory is a level"},
-{"gp":"chest","from":0.9,"dur":2.4,"caption":"love coupons as loot"},
-{"gp":"love","from":0,"dur":3.0},
-{"end":{"sub":"make her a game about you two"},"dur":2}]}

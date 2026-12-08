@@ -1,5 +1,0 @@
-{
-  "name": "heartbit-video-tools",
-  "private": true,
-  "dependencies": { "three": "0.149.0" }
-}

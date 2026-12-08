@@ -1,6 +1,0 @@
-{"who":"her","look":"christmas","outDir":"/tmp/gp_her","clips":[
-{"name":"title","steps":[{"wait":300},{"rec":2600}]},
-{"name":"level1","steps":[{"go":3},{"rec":4000}]},
-{"name":"boss","steps":[{"go":8},{"rec":2200},{"tap":"The taco place"},{"rec":1600},{"tap":"Salad"},{"rec":1600},{"tap":"Whatever you"},{"rec":2600}]},
-{"name":"chest","steps":[{"go":1},{"rec":800},{"tap":"TAP"},{"rec":2600}]},
-{"name":"love","steps":[{"go":2},{"rec":3200}]}]}
