@@ -1,0 +1,399 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:"PS2P";src:local("Press Start 2P")}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+  canvas#gl{position:absolute;inset:0;width:1080px;height:1920px}
+  .ov{position:absolute;inset:0;pointer-events:none}
+  #grade{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)}
+  #tint{mix-blend-mode:soft-light}
+  #fade{background:#000;opacity:0}
+  /* thoughts: floating italic, upper area (below TikTok's top 250px) */
+  .thought{position:absolute;left:80px;right:80px;top:330px;text-align:center;color:#fff;font:italic 600 58px/1.25 Georgia,"Times New Roman",serif;
+           text-shadow:0 2px 12px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9);opacity:0}
+  .thought.mid{top:860px}
+  /* dialogue: pixel game box, lower middle (above TikTok's bottom 400px) */
+  .say{position:absolute;left:90px;right:90px;top:1180px;opacity:0}
+  .say .tag{display:inline-block;font:22px "Press Start 2P",monospace;color:#111;padding:12px 16px;margin-left:18px;position:relative;top:6px}
+  .say .box{background:rgba(10,12,20,.92);border:6px solid #fff;box-shadow:12px 12px 0 var(--sh,#e8283c);padding:26px 30px 30px;
+            font:52px/1.15 "VT323",monospace;color:#fff;min-height:70px}
+  .end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding-bottom:260px;box-sizing:border-box;opacity:0;text-align:center}
+  .end .l1{font:italic 600 62px/1.25 Georgia,serif;color:#fff}
+  .end .l2{font:italic 600 62px/1.25 Georgia,serif;color:#ffd34d}
+  .end .l3{font:40px/1.5 "Press Start 2P",monospace;color:#fff;margin-top:40px}
+  .end svg{width:150px;height:136px}
+  .end .url{font:46px "Press Start 2P",monospace;color:#fff;text-shadow:5px 5px 0 #c0182c}
+</style></head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="tint" class="ov"></div>
+<div id="grade" class="ov"></div>
+<div id="texts" class="ov"></div>
+<div id="fade" class="ov"></div>
+<script src="node_modules/three/build/three.min.js"></script>
+<script>
+/* Heartbit 3D story renderer. window.setup(spec) then await window.render(t) per frame (t in seconds). Deterministic.
+   Voxel people, a living room with a Christmas tree, a phone that plays real Heartbit gameplay frames, memory dioramas
+   that build themselves from falling blocks (or crumble), thoughts, pixel dialogue boxes, warm/cool grading, end card. */
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+const MAT = {};
+function mat(c, o = {}) { const k = c + JSON.stringify(o); return MAT[k] || (MAT[k] = new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .85, metalness: 0 }, o))); }
+function box(w, h, d, c, o) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c, o)); m.castShadow = true; m.receiveShadow = true; return m; }
+function at(m, x, y, z) { m.position.set(x, y, z); return m; }
+
+/* ---------- people ---------- */
+function person(o) {
+  // o: {skin, hair, hairStyle: bald|short|long|bun|ponytail, shirt, pants, shoes, glasses, mustache, beard, female}
+  const g = new THREE.Group(), P = {};
+  const skin = o.skin || "#e8b896", shirt = o.shirt || "#4a6fa5", pants = o.pants || "#2e3440";
+  // hips + legs (sitting pose built in; legs rotate)
+  P.hips = at(new THREE.Group(), 0, .45, 0); g.add(P.hips);
+  for (const s of [-1, 1]) {
+    const thigh = at(new THREE.Group(), s * .1, 0, 0); P.hips.add(thigh);
+    thigh.add(at(box(.17, .17, .46, pants), 0, 0, .21));
+    const shin = at(new THREE.Group(), 0, 0, .42); thigh.add(shin);
+    shin.add(at(box(.16, .44, .16, pants), 0, -.22, 0));
+    shin.add(at(box(.17, .08, .26, o.shoes || "#2a2220"), 0, -.45, .04));
+    P[s < 0 ? "thighL" : "thighR"] = thigh;
+  }
+  P.torso = at(new THREE.Group(), 0, .02, -.02); P.hips.add(P.torso);
+  P.torso.add(at(box(.44, .6, .26, shirt), 0, .32, 0));
+  if (o.cardigan) { P.torso.add(at(box(.46, .62, .05, o.cardigan), 0, .32, .12)); P.torso.add(at(box(.12, .6, .052, shirt), 0, .32, .14)); }
+  // arms: shoulder pivots
+  for (const s of [-1, 1]) {
+    const sh = at(new THREE.Group(), s * .29, .56, 0); P.torso.add(sh);
+    sh.add(at(box(.14, .3, .15, o.cardigan || shirt), 0, -.14, 0));
+    const el = at(new THREE.Group(), 0, -.28, 0); sh.add(el);
+    el.add(at(box(.13, .26, .14, o.cardigan || shirt), 0, -.12, 0));
+    el.add(at(box(.12, .1, .12, skin), 0, -.29, 0));
+    P[s < 0 ? "armL" : "armR"] = sh; P[s < 0 ? "elL" : "elR"] = el;
+  }
+  // neck + head
+  P.torso.add(at(box(.14, .08, .14, skin), 0, .65, 0));
+  P.head = at(new THREE.Group(), 0, .9, 0); P.torso.add(P.head);
+  P.head.add(at(box(.4, .42, .38, skin), 0, 0, 0));
+  P.head.add(at(box(.06, .1, .06, skin), -.21, -.02, 0)); P.head.add(at(box(.06, .1, .06, skin), .21, -.02, 0));
+  // eyes, lids, brows
+  P.eyes = []; P.lids = [];
+  for (const s of [-1, 1]) {
+    P.head.add(at(box(.09, .07, .02, "#ffffff", { roughness: .4 }), s * .09, .03, .19));
+    const e = at(box(.045, .055, .02, "#1d1a1a", { roughness: .3 }), s * .09, .03, .2); P.head.add(e); P.eyes.push(e);
+    const lid = at(box(.1, .08, .02, skin), s * .09, .1, .205); lid.scale.y = .01; P.head.add(lid); P.lids.push(lid);
+    P.head.add(at(box(.1, .025, .02, o.brow || o.hair || "#3a2a20"), s * .09, .1, .2));
+  }
+  P.head.add(at(box(.05, .08, .05, skin), 0, -.03, .2)); // nose
+  // mouth: center + corners (corners move for smile)
+  P.mouth = new THREE.Group(); P.mouth.position.set(0, -.11, .195); P.head.add(P.mouth);
+  P.mc = box(.07, .022, .02, "#8a3a3a"); P.mouth.add(P.mc);
+  P.ml = at(box(.03, .022, .02, "#8a3a3a"), -.05, 0, 0); P.mr = at(box(.03, .022, .02, "#8a3a3a"), .05, 0, 0);
+  P.mouth.add(P.ml, P.mr);
+  if (o.cheeks) for (const s of [-1, 1]) P.head.add(at(box(.06, .03, .01, "#e79a9a"), s * .13, -.05, .195));
+  if (o.mustache) P.head.add(at(box(.16, .04, .03, o.mustache), 0, -.075, .205));
+  if (o.beard) { P.head.add(at(box(.42, .14, .06, o.beard), 0, -.16, .18)); }
+  if (o.glasses) {
+    const gc = o.glasses === true ? "#2b2b2b" : o.glasses;
+    for (const s of [-1, 1]) {
+      P.head.add(at(box(.13, .015, .01, gc), s * .09, .085, .215)); P.head.add(at(box(.13, .015, .01, gc), s * .09, -.02, .215));
+      P.head.add(at(box(.015, .1, .01, gc), s * .155, .032, .215)); P.head.add(at(box(.015, .1, .01, gc), s * .025, .032, .215));
+    }
+  }
+  const hc = o.hair || "#3a2a20", hs = o.hairStyle || "short";
+  if (hs !== "bald") P.head.add(at(box(.42, .1, .4, hc), 0, .23, 0));
+  if (hs === "bald") { P.head.add(at(box(.06, .14, .3, hc), -.21, .04, -.04)); P.head.add(at(box(.06, .14, .3, hc), .21, .04, -.04)); P.head.add(at(box(.42, .14, .06, hc), 0, .04, -.2)); }
+  if (hs === "short") { P.head.add(at(box(.42, .2, .08, hc), 0, .12, -.18)); for (const s of [-1, 1]) P.head.add(at(box(.04, .16, .3, hc), s * .21, .12, -.04)); P.head.add(at(box(.42, .06, .06, hc), 0, .2, .18)); }
+  if (hs === "long" || hs === "ponytail") { P.head.add(at(box(.44, .5, .1, hc), 0, -.02, -.2)); for (const s of [-1, 1]) P.head.add(at(box(.06, .44, .3, hc), s * .22, -.02, -.02)); P.head.add(at(box(.42, .08, .06, hc), 0, .19, .18)); }
+  if (hs === "ponytail") P.head.add(at(box(.12, .3, .1, hc), 0, -.1, -.28));
+  if (hs === "bun") { P.head.add(at(box(.44, .22, .1, hc), 0, .1, -.2)); for (const s of [-1, 1]) P.head.add(at(box(.05, .2, .3, hc), s * .21, .1, -.02)); P.head.add(at(box(.18, .16, .16, hc), 0, .3, -.12)); P.head.add(at(box(.42, .05, .06, hc), 0, .2, .18)); }
+  // tear (hidden until used)
+  P.tear = at(box(.025, .04, .02, "#9fd8ff", { emissive: "#4aa8e0", emissiveIntensity: .6, roughness: .1 }), .1, -.02, .215); P.tear.visible = false; P.head.add(P.tear);
+  g.userData.P = P; g.userData.o = o;
+  return g;
+}
+function poseSit(p) { const P = p.userData.P; P.thighL.rotation.x = 0; P.thighR.rotation.x = 0; P.armL.rotation.x = P.armR.rotation.x = -.15; P.elL.rotation.x = P.elR.rotation.x = -.9; }
+function poseStand(p) { const P = p.userData.P; P.hips.position.y = .9; for (const t of [P.thighL, P.thighR]) { t.rotation.x = Math.PI / 2; t.children[1].rotation.x = -0; } }
+
+/* ---------- sets ---------- */
+function livingRoom(R) {
+  const g = new THREE.Group();
+  const floor = box(9, .1, 7, "#6b4a33"); at(floor, 0, -.05, 0); floor.castShadow = false; g.add(floor);
+  for (let i = -4; i <= 4; i++) g.add(at(box(.02, .101, 7, "#5a3d2a"), i, -.049, 0));
+  const rug = box(3.2, .02, 2.2, R.rug || "#8c2f39"); at(rug, 0, .01, .8); rug.castShadow = false; g.add(rug);
+  g.add(at(box(3, .015, 2, "#b84a52"), 0, .025, .8));
+  const back = box(9, 4, .1, R.wall || "#4d5b4f"); at(back, 0, 2, -1.8); back.castShadow = false; g.add(back);
+  g.add(at(box(9, .25, .12, "#3b463d"), 0, .12, -1.74));
+  const side = box(.1, 4, 7, R.wall || "#4d5b4f"); at(side, -3.4, 2, 0); side.castShadow = false; g.add(side);
+  // window with night sky + snow
+  g.add(at(box(1.5, 1.3, .12, "#e9e4d8"), 1.6, 1.9, -1.76));
+  const sky = box(1.36, 1.16, .02, "#152a4a", { emissive: "#0e2140", emissiveIntensity: .6 }); at(sky, 1.6, 1.9, -1.69); g.add(sky);
+  g.add(at(box(.06, 1.16, .03, "#e9e4d8"), 1.6, 1.9, -1.67)); g.add(at(box(1.36, .06, .03, "#e9e4d8"), 1.6, 1.9, -1.67));
+  // sofa
+  const sc = R.sofa || "#7a6a58";
+  g.add(at(box(2.3, .42, .9, sc), 0, .21, 0)); g.add(at(box(2.3, .8, .25, sc), 0, .62, -.4));
+  g.add(at(box(.25, .6, .9, sc), -1.2, .38, 0)); g.add(at(box(.25, .6, .9, sc), 1.2, .38, 0));
+  g.add(at(box(1.06, .1, .78, "#8a7a66"), -.55, .46, .04)); g.add(at(box(1.06, .1, .78, "#8a7a66"), .55, .46, .04));
+  g.add(at(box(.5, .4, .14, "#c9a46a"), -.85, .72, -.22)); // cushion
+  // side table + lamp
+  g.add(at(box(.5, .55, .5, "#4a3426"), 1.75, .275, -.1));
+  g.add(at(box(.08, .5, .08, "#2b2b2b"), 1.75, .8, -.1));
+  const shade = box(.42, .32, .42, "#f3dfb4", { emissive: "#ffcf80", emissiveIntensity: .0 }); at(shade, 1.75, 1.15, -.1); g.add(shade); g.userData.shade = shade;
+  // picture frames
+  g.add(at(box(.7, .5, .05, "#d8c39a"), -.6, 2.1, -1.74)); g.add(at(box(.6, .4, .02, "#e7a86b"), -.6, 2.1, -1.71));
+  g.add(at(box(.45, .55, .05, "#d8c39a"), .25, 2.2, -1.74)); g.add(at(box(.36, .46, .02, "#6b8fb3"), .25, 2.2, -1.71));
+  // christmas tree (voxel layers) with bulbs
+  const tree = new THREE.Group(); at(tree, -2.25, 0, -1.0); g.add(tree);
+  tree.add(at(box(.5, .3, .5, "#8c2f39"), 0, .15, 0));
+  tree.add(at(box(.14, .3, .14, "#5a3d2a"), 0, .4, 0));
+  const r = rng(11); g.userData.bulbs = [];
+  const layers = [[1.2, .55], [1.0, 1.0], [.8, 1.42], [.58, 1.8], [.36, 2.14], [.18, 2.4]];
+  layers.forEach(([w, y], i) => {
+    tree.add(at(box(w, .42, w, i % 2 ? "#1f5a34" : "#24673b"), 0, y, 0));
+    for (let k = 0; k < 6; k++) {
+      const a = r() * Math.PI * 2, c = ["#ff4b5c", "#ffd34d", "#5ec8ff", "#7dff8a"][k % 4];
+      const b = at(box(.06, .06, .06, c, { emissive: c, emissiveIntensity: 1.5 }), Math.cos(a) * w * .52, y - .1 + r() * .2, Math.sin(a) * w * .52);
+      tree.add(b); g.userData.bulbs.push(b);
+    }
+  });
+  tree.add(at(box(.16, .16, .16, "#ffd34d", { emissive: "#ffcc33", emissiveIntensity: 2 }), 0, 2.62, 0));
+  // presents
+  [["#c0182c", -1.7, .2], ["#2d6cdf", -2.7, -.4], ["#ffd34d", -2.0, -.3]].forEach(([c, x, z]) => { g.add(at(box(.34, .28, .34, c), x, .14, z)); g.add(at(box(.36, .3, .06, "#fff"), x, .15, z)); });
+  // plant
+  g.add(at(box(.35, .4, .35, "#b5714b"), 2.7, .2, -1.2)); g.add(at(box(.5, .5, .5, "#3d7a45"), 2.7, .7, -1.2));
+  return g;
+}
+function phoneModel() {
+  const g = new THREE.Group();
+  g.add(box(.62, 1.24, .07, "#15161a", { roughness: .3, metalness: .4 }));
+  const cv = document.createElement("canvas"); cv.width = 540; cv.height = 960;
+  const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(.56, 1.18), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  screen.position.z = .036; g.add(screen);
+  g.userData.cv = cv; g.userData.tex = tex;
+  return g;
+}
+/* memory dioramas: list of voxels {x,y,z,w,h,d,c,e} built on a platform; assemble/crumble animation */
+function memoryVoxels(kind, seed) {
+  const r = rng(seed || 5), V = [];
+  const add = (x, y, z, c, w = .2, h = .2, d = .2, e = 0) => V.push({ x, y, z, w, h, d, c, e });
+  // platform 12x8
+  for (let i = -6; i < 6; i++) for (let k = -4; k < 4; k++) add(i * .2 + .1, 0, k * .2 + .1, kind === "beach" ? (k > 0 ? "#e6c88a" : "#2f6fa8") : kind === "snow" ? "#e8eef5" : kind === "dance" ? ((i + k) % 2 ? "#5a3a26" : "#7a5236") : "#3a3f48");
+  const couple = (x, z, a = "#c0182c", b = "#2d6cdf") => {
+    for (const [dx, c, hc] of [[-.1, a, "#5a3a20"], [.1, b, "#2a1d14"]]) { add(x + dx, .25, z, "#2e3440", .1, .2, .1); add(x + dx, .45, z, c, .14, .22, .12); add(x + dx, .63, z, "#e8b896", .13, .13, .13); add(x + dx, .71, z, hc, .14, .05, .14); }
+  };
+  if (kind === "beach") {
+    for (let i = 0; i < 9; i++) add(-1.1 + i * .275, 1.2, -.8, ["#ffb36b", "#ff8f6b", "#ffcf6b"][i % 3], .28, .9, .05, .3);
+    add(0, .55, -.75, "#fff0b0", .5, .5, .06, 1.2); couple(.3, .3, "#ffd34d", "#2d6cdf");
+  } else if (kind === "city") {
+    for (let i = 0; i < 7; i++) { const h = .6 + r() * 1.1, x = -1.05 + i * .35; add(x, h / 2 + .1, -.6, "#262b3a", .3, h, .3); for (let w = 0; w < h / .22 - 1; w++) if (r() > .35) add(x + (r() > .5 ? .07 : -.07), .25 + w * .22, -.44, "#ffd36b", .06, .08, .02, 1.4); }
+    add(.9, 1.55, -.7, "#f4f1d0", .16, .16, .05, 1.5); couple(-.2, .3, "#c0182c", "#3c5a7a");
+  } else if (kind === "snow") {
+    add(.2, .4, -.4, "#7a4a2e", .9, .6, .6); add(.2, .78, -.4, "#e8eef5", 1.0, .16, .7); add(.2, .32, -.09, "#ffcf6b", .16, .2, .02, 1.3);
+    for (const x of [-.9, -.6, .95]) { add(x, .3, -.5, "#5a3d2a", .06, .2, .06); add(x, .55, -.5, "#24673b", .3, .3, .3); add(x, .8, -.5, "#e8eef5", .18, .14, .18); }
+    couple(-.3, .35, "#c0182c", "#2d6cdf");
+  } else if (kind === "dance") {
+    for (let i = 0; i < 6; i++) add(-1.1 + i * .44, 1.4, -.75, "#ffcf6b", .08, .08, .08, 2);
+    couple(0, 0, "#ffd34d", "#2b2b2b");
+  } else if (kind === "home") {
+    add(0, .5, -.4, "#f1e3c8", 1.0, .8, .7); add(0, 1.0, -.4, "#a33a2e", 1.1, .2, .8); add(0, 1.15, -.4, "#a33a2e", .7, .12, .8);
+    add(-.25, .55, -.04, "#ffd36b", .2, .2, .02, 1); add(.25, .4, -.04, "#5a3d2a", .2, .4, .02);
+    couple(.6, .3);
+  }
+  return V;
+}
+function buildMemory(kind, seed) {
+  const g = new THREE.Group(), V = memoryVoxels(kind, seed), r = rng((seed || 5) * 7);
+  g.userData.vox = V.map(v => {
+    const m = box(v.w, v.h, v.d, v.c, v.e ? { emissive: v.c, emissiveIntensity: v.e } : {});
+    g.add(m); return { m, v, off: [(r() - .5) * 2, 2 + r() * 3, (r() - .5) * 2], delay: r() * .5, spin: (r() - .5) * 4 };
+  });
+  return g;
+}
+function setMemory(g, k, mode) {
+  // k 0..1. mode "build": falls into place; "crumble": breaks and falls away; "gold": flies back together from below
+  for (const q of g.userData.vox) {
+    let p;
+    if (mode === "crumble") p = 1 - easeOut(clamp((k - q.delay * .6) / .6));
+    else p = easeOut(clamp((k - q.delay) / .5));
+    const dir = mode === "crumble" ? -1 : mode === "gold" ? -1 : 1;
+    const u = 1 - p;
+    q.m.position.set(q.v.x + q.off[0] * u, q.v.y + dir * q.off[1] * u * (mode === "crumble" ? 1.4 : 1), q.v.z + q.off[2] * u);
+    q.m.rotation.set(q.spin * u, q.spin * u * .7, 0);
+    q.m.visible = p > .02 || mode !== "crumble";
+  }
+}
+
+/* ---------- world ---------- */
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(40, W / H, .05, 60);
+const amb = new THREE.HemisphereLight("#9fb7d8", "#2a2018", .5); scene.add(amb);
+const moon = new THREE.DirectionalLight("#7fa2d6", .8); moon.position.set(3, 5, 4); moon.castShadow = true;
+moon.shadow.mapSize.set(2048, 2048); Object.assign(moon.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); scene.add(moon);
+const lamp = new THREE.PointLight("#ffbf70", 0, 9, 1.6); lamp.position.set(1.75, 1.15, -.1); lamp.castShadow = true; scene.add(lamp);
+const treeLight = new THREE.PointLight("#ff9a6b", .8, 5, 2); treeLight.position.set(-2.1, 1.4, -.6); scene.add(treeLight);
+const key = new THREE.SpotLight("#ffe2b0", 0, 12, .7, .6, 1.2); key.position.set(0, 4, 4); key.target.position.set(0, .9, 0); scene.add(key, key.target);
+let room, people = {}, phone, memories = {}, spec, base = "", imgCache = new Map();
+const texts = document.getElementById("texts"), fadeEl = document.getElementById("fade"), tintEl = document.getElementById("tint");
+
+window.setup = function (sp, baseDir) {
+  spec = sp; base = baseDir || "";
+  room = livingRoom(sp.room || {}); scene.add(room);
+  for (const [id, c] of Object.entries(sp.cast)) {
+    const p = person(c); poseSit(p); p.position.set(c.x || 0, 0, c.z || .05); scene.add(p); people[id] = p;
+  }
+  phone = phoneModel(); scene.add(phone);
+  scene.fog = new THREE.Fog("#0b0f18", 6, 18);
+  // memory stage: far away, its own lights
+  const stage = new THREE.Group(); stage.position.set(0, 0, -30); scene.add(stage);
+  const ml = new THREE.PointLight("#ffd9a0", 2.2, 8, 1.5); ml.position.set(0, 2.5, 2); stage.add(ml);
+  for (const m of sp.memories || []) { const g = buildMemory(m.kind, m.seed); g.visible = false; stage.add(g); memories[m.id] = g; }
+  stage.userData.light = ml; scene.userData.stage = stage;
+  // text elements
+  texts.innerHTML = "";
+  (sp.texts || []).forEach((x, i) => {
+    const d = document.createElement("div");
+    if (x.type === "thought") { d.className = "thought" + (x.mid ? " mid" : ""); d.textContent = x.text; }
+    else if (x.type === "say") {
+      d.className = "say"; d.style.setProperty("--sh", x.shadow || "#e8283c");
+      d.innerHTML = `<span class="tag" style="background:${x.tagColor || "#ff7eb6"}"></span><div class="box"></div>`;
+      d.querySelector(".tag").textContent = x.who; d.dataset.full = x.text;
+    } else if (x.type === "end") {
+      d.className = "end";
+      d.innerHTML = `<div class="l1"></div><div class="l2"></div><div class="l3"></div><svg viewBox="0 0 11 10" shape-rendering="crispEdges"><path fill="#e8283c" d="M1 1h3v1H1zM7 1h3v1H7zM0 2h11v4H0zM1 6h9v1H1zM2 7h7v1H2zM3 8h5v1H3zM4 9h3v1H4z"/><path fill="#ff8a95" d="M1 2h2v1H1z"/></svg><div class="url">myheartbit.app</div>`;
+      d.querySelector(".l1").textContent = x.l1 || ""; d.querySelector(".l2").textContent = x.l2 || ""; d.querySelector(".l3").textContent = x.l3 || "";
+    }
+    d.dataset.i = i; texts.appendChild(d);
+  });
+};
+
+function img(src) {
+  if (imgCache.has(src)) return imgCache.get(src);
+  const pr = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = base + src; });
+  imgCache.set(src, pr);
+  if (imgCache.size > 80) imgCache.delete(imgCache.keys().next().value);
+  return pr;
+}
+function shotAt(t) { const s = spec.shots; for (let i = s.length - 1; i >= 0; i--) if (t >= s[i].t0) return s[i]; return s[0]; }
+function v3(a) { return new THREE.Vector3(a[0], a[1], a[2]); }
+function segs(list, t) { return (list || []).filter(a => t >= a.t0 && t <= (a.t1 ?? 1e9)); }
+function kOf(a, t) { return clamp((t - a.t0) / Math.max(.001, ((a.t1 ?? a.t0 + 1) - a.t0))); }
+function val(track, t, def) {
+  // track: [[time, value], ...] piecewise eased
+  if (!track || !track.length) return def;
+  if (t <= track[0][0]) return track[0][1];
+  for (let i = 1; i < track.length; i++) if (t <= track[i][0]) { const [t0, a] = track[i - 1], [t1, b] = track[i]; return lerp(a, b, ease((t - t0) / (t1 - t0))); }
+  return track[track.length - 1][1];
+}
+
+window.render = async function (t) {
+  const sh = shotAt(t), k = ease((t - sh.t0) / Math.max(.001, sh.t1 - sh.t0));
+  const warm = val(spec.warmth, t, 0);
+  // lights: cool → warm
+  lamp.intensity = lerp(.35, 2.2, warm); key.intensity = lerp(0, 1.4, warm);
+  moon.intensity = lerp(.9, .35, warm); amb.intensity = lerp(.45, .65, warm);
+  amb.color.set(warm > .5 ? "#ffd7a8" : "#9fb7d8").lerp(new THREE.Color("#ffd7a8"), warm);
+  room.userData.shade.material.emissiveIntensity = lerp(.25, 1.3, warm);
+  room.userData.bulbs.forEach((b, i) => b.material.emissiveIntensity = 1.1 + .6 * Math.sin(t * 2.2 + i * 1.7));
+  treeLight.intensity = .7 + .25 * Math.sin(t * 2.2);
+  tintEl.style.background = `rgba(${Math.round(lerp(40, 255, warm))},${Math.round(lerp(70, 170, warm))},${Math.round(lerp(140, 70, warm))},${lerp(.35, .3, warm)})`;
+  // people animation
+  for (const [id, p] of Object.entries(people)) {
+    const P = p.userData.P, c = spec.cast[id];
+    P.torso.rotation.x = .04 + .012 * Math.sin(t * 1.6 + (c.x || 0)); // breathing
+    const blinkT = (t + (c.blinkOff || 0)) % 3.7; const bl = blinkT < .14 ? Math.sin(blinkT / .14 * Math.PI) : 0;
+    const eyesClosed = val(c.eyesClosed, t, 0);
+    P.lids.forEach(l => { const s = Math.max(bl, eyesClosed); l.scale.y = .01 + s * .99; l.position.y = .1 - .035 * s; });
+    P.head.rotation.y = val(c.yaw, t, 0); P.head.rotation.x = val(c.pitch, t, 0); P.head.rotation.z = val(c.roll, t, 0);
+    P.torso.rotation.z = val(c.lean, t, 0); P.torso.rotation.y = val(c.turn, t, 0);
+    const sm = val(c.smile, t, 0);
+    P.ml.position.y = P.mr.position.y = .018 * sm; P.ml.rotation.z = -.5 * sm; P.mr.rotation.z = .5 * sm;
+    P.mc.scale.x = 1 + .25 * sm; const op = val(c.mouthOpen, t, 0); P.mc.scale.y = 1 + op * 2.2;
+    const sad = val(c.sad, t, 0); if (sad) { P.ml.position.y = P.mr.position.y = -.012 * sad; P.ml.rotation.z = .4 * sad; P.mr.rotation.z = -.4 * sad; }
+    // arms: reach (holding phone forward)
+    const reach = val(c.reachR, t, 0), reachL = val(c.reachL, t, 0);
+    P.armR.rotation.x = lerp(-.15, -1.25, reach); P.elR.rotation.x = lerp(-.9, -.35, reach); P.armR.rotation.z = lerp(0, .25, reach);
+    P.armL.rotation.x = lerp(-.15, -1.25, reachL); P.elL.rotation.x = lerp(-.9, -.35, reachL); P.armL.rotation.z = lerp(0, -.25, reachL);
+    // tear
+    const tr = (c.tear || []).find(a => t >= a.t0 && t <= a.t1);
+    P.tear.visible = !!tr; if (tr) { const q = kOf(tr, t); P.tear.position.y = -.0 - q * .2; P.tear.position.x = (tr.side || 1) * .1; }
+    // dance: both stand and sway (whole body)
+    const dn = val(c.stand, t, 0);
+    p.position.y = dn * .45; P.thighL.rotation.x = P.thighR.rotation.x = lerp(0, Math.PI / 2, dn);
+    P.thighL.children[1].rotation.x = P.thighR.children[1].rotation.x = lerp(0, -Math.PI / 2, dn) * 0;
+    const sway = val(c.sway, t, 0); p.rotation.y = (c.baseRot || 0) + sway * .15 * Math.sin(t * 1.3);
+    if (c.moveX) p.position.x = val(c.moveX, t, c.x || 0);
+    if (c.moveZ) p.position.z = val(c.moveZ, t, c.z || .05);
+    if (c.rotY) p.rotation.y = val(c.rotY, t, 0) + sway * .15 * Math.sin(t * 1.3);
+  }
+  // phone: in someone's hands in room shots, or close-up stage
+  const ph = spec.phone || {}, holder = people[val(ph.holderTrack, t, 0) >= .5 ? ph.holder2 : ph.holder];
+  phone.visible = val(ph.visible, t, 0) > .5;
+  if (holder) {
+    const P = holder.userData.P; holder.updateMatrixWorld(true);
+    const hand = new THREE.Vector3(0, -.3, .08); P.elR.localToWorld(hand);
+    phone.position.copy(hand); phone.position.y += .05; phone.position.x += (ph.offsetX || 0);
+    phone.rotation.set(-.35, holder.rotation.y + (ph.yaw || 0), 0); phone.scale.setScalar(.34);
+  }
+  // phone screen content
+  const scr = segs(spec.screen, t)[0];
+  if (scr) {
+    const n = Math.floor((t - scr.t0) * 30 * (scr.speed || 1)) + (scr.start || 0);
+    const idx = Math.min(n, (scr.count || 9999) - 1);
+    const im = await img(`${scr.dir}/f${String(idx).padStart(5, "0")}.jpg`);
+    const cx = phone.userData.cv.getContext("2d");
+    if (im) cx.drawImage(im, 0, 0, 540, 960);
+    phone.userData.tex.needsUpdate = true;
+  }
+  // memories
+  const stage = scene.userData.stage;
+  for (const g of Object.values(memories)) g.visible = false;
+  const mem = segs(spec.memoryCues, t)[0];
+  if (mem) {
+    const g = memories[mem.id]; g.visible = true; setMemory(g, kOf(mem, t), mem.mode || "build");
+    g.rotation.y = lerp(-.25, .25, kOf(mem, t));
+    stage.userData.light.color.set(mem.mode === "gold" ? "#ffcc55" : mem.sepia ? "#ffd9a0" : "#cfe0ff");
+    stage.userData.light.intensity = mem.mode === "gold" ? 3.2 : 2.2;
+    scene.fog.color.set(mem.mode === "gold" ? "#3a2608" : "#120c06");
+  } else scene.fog.color.set("#0b0f18");
+  // camera
+  if (sh.close === "phone") {
+    // close-up: the phone filling most of the frame, gentle drift
+    const pos = phone.position.clone(), q = new THREE.Vector3(0, 0, 1).applyEuler(phone.rotation);
+    cam.position.copy(pos).add(q.multiplyScalar(lerp(sh.dist0 || .62, sh.dist1 || .55, k))); cam.position.x += Math.sin(t * .7) * .01;
+    cam.lookAt(pos); cam.fov = 40;
+  } else if (sh.memory) {
+    cam.position.set(Math.sin(k * .6 - .3) * 3.1, lerp(1.5, 1.2, k), -30 + lerp(3.6, 3.0, k)); cam.lookAt(0, .45, -30); cam.fov = 40;
+  } else {
+    const from = v3(sh.from), to = v3(sh.to || sh.from), lf = v3(sh.look), lt = v3(sh.lookTo || sh.look);
+    cam.position.copy(from.lerp(to, k)); cam.lookAt(lf.lerp(lt, k)); cam.fov = lerp(sh.fov || 40, sh.fovTo || sh.fov || 40, k);
+    if (sh.blur) cam.position.x += Math.sin(t * 9) * .002;
+  }
+  cam.updateProjectionMatrix();
+  renderer.render(scene, cam);
+  // css blur for POV wake-up
+  const bl = val(spec.blur, t, 0); document.getElementById("gl").style.filter = bl > .01 ? `blur(${bl * 14}px)` : "none";
+  // texts
+  [...texts.children].forEach(d => {
+    const x = spec.texts[+d.dataset.i], fi = .35, fo = .35;
+    const vis = t < x.t0 || t > x.t1 ? 0 : Math.min(clamp((t - x.t0) / fi), clamp((x.t1 - t) / fo));
+    d.style.opacity = vis;
+    if (x.type === "say") {
+      const full = d.dataset.full, n = Math.floor(clamp((t - x.t0 - .2) / Math.max(.4, full.length * .045)) * full.length);
+      d.querySelector(".box").textContent = full.slice(0, n);
+    }
+    if (x.type === "end") {
+      const parts = d.children, ts = [x.t0, x.t0 + 1.2, x.t0 + 2.4, x.t0 + 2.4, x.t0 + 2.4];
+      [...parts].forEach((e, j) => e.style.opacity = clamp((t - ts[Math.min(j, 4)]) / .5));
+      d.style.opacity = clamp((t - x.t0) / .4);
+    }
+  });
+  fadeEl.style.opacity = val(spec.fade, t, 0);
+};
+</script></body></html>
