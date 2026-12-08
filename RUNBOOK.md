@@ -37,9 +37,22 @@ Benji's own past ads (the quality bar): gift list, notification, search bar, hid
 6. Test variations (Benji, Dec 8): change one thing at a time between otherwise similar videos and log it: hook/intro,
    cover frame (`video.metadata.thumbnailOffset` ms on TikTok/Instagram), captions/post text, her vs him, game look,
    length, end card (`assets/end.png` vs `end-bio.png`), audio.
-7. Mondays and Thursdays: research short videos/ads doing well now in nearby niches (gifts, couples, Christmas, relationship
-   humor, sentimental stories) with WebSearch and vidIQ's read-only research tools; spin one into that day's new-idea video.
-   Borrow the idea only: never the footage, audio, script, people or brands. Log "spun from: <what + link>".
+7. EVERY day: research ads and viral short videos that are working right now (gift ideas, couples, relationship humor,
+   Christmas, "gifts for him/her", sentimental stories, POV/skit trends, meme formats) with WebSearch and vidIQ's read-only
+   research tools (TikTok/Instagram outliers, trending videos, X trending posts). Take their HOOK or IDEA and spin it for
+   Heartbit; at least one of the day's videos must be spun this way. Borrow the idea only: never the footage, audio,
+   exact script, people or brands. Keep `ideas.md` in this repo: the hook bank (what it was, link, how we spun it, result).
+8. Be creative (Benji, Dec 8: "actually be creative and try new things"). Every day try at least one thing never tried
+   before: a new format, a new kind of hook, a new tone (funny, sweet, chaotic, ASMR-quiet, POV, text-only, "storytime",
+   duet-style reaction, countdown "X days to Christmas", challenge, myth vs fact), a new length, a new look. The scores
+   decide what stays: winners get more versions, losers get dropped.
+9. Photo ads (Benji, Dec 8): 1 photo post a day as an experiment: single images or carousels (Instagram 1080x1350;
+   TikTok photo mode 1080x1920, several images; Facebook). Make them like the kit's hook pages: an HTML page in the kit
+   style (copy a template in `site/` or start from the game's own screens/recordings) screenshotted with Playwright, e.g.
+   a gift tier list, "gift ideas for her" slides ending on the game, a meme with the pixel characters, the receipt, a
+   before/after, the printable QR card. Strong first image (it's the hook), myheartbit.app on the last one. Push the
+   images to `images/` here and give Buffer their raw links as image assets (with altText). If a Canva connector is
+   available in the run, it may be used too (no paid features).
 
 ## Posting (Buffer, all `schedulingType: "automatic"`, `mode: "customScheduled"`)
 - Org `6b0a4f35d7162123556af22d` (account time America/Chicago; Benji is Denver, 1 hour behind; Chicago offset -06:00).
@@ -50,6 +63,7 @@ Benji's own past ads (the quality bar): gift list, notification, search bar, hid
 - Slots (Denver → Chicago dueAt): TikTok 11am/3pm/7pm = 12:00/16:00/20:00 (the 3 new short videos), TikTok 8:30pm = 21:30
   (the 3D story); Instagram 12pm/7pm = 13:00/20:05 and Facebook 7pm = 20:10 with the best earlier videos not yet posted on
   that platform (story videos welcome; until scores exist use the newest unposted ones).
+  Photo post: TikTok photo mode 1:30pm = 14:30, Instagram 4pm = 17:00, Facebook 1pm = 14:00 (tag `fmt:photo-<kind>`).
 - Free plan: max 10 scheduled per channel. Skip any slot that already has a post. Never the same video twice on one platform.
 - Tags: fmt:gift-list `6b17e1958d4c04cb21ed9f32`, fmt:notification `6b17e19607c0aaa851d6d0d1`, fmt:search-bar `6b17e196f8ddceb224c3cac1`,
   ver:her `6b17e1968d4c04cb21ed9f58`, ver:him `6b17e1978d4c04cb21ed9f76`. New format → `list_tags`, then `create_tag` `fmt:<name>`.
