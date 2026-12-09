@@ -119,7 +119,7 @@ again as a tested variation (new hook, cover, caption or audio), logged as such.
 ## Comment-for-link test (ManyChat, Dec 8–12, 2026; Benji: "test it for the next few")
 - LOVE posts (about half of Instagram and Facebook, see "Comment LOVE versions") end their caption with "comment LOVE
   and I'll DM you the link 💌" instead of "(link in bio)". Keep the exact words "comment LOVE": the nightly Mac task
-  ("Heartbit Mac sync + comment-LOVE", 9:33pm) finds sent Instagram and Facebook posts containing them and creates a
+  ("Heartbit Mac sync + comment-LOVE", 4:22, 7:22 and 9:22pm, about 20 min after the 4pm and 7pm posts) finds sent Instagram and Facebook posts containing them and creates a
   ManyChat LOVE automation for each (free plan: one post per automation, 25 contacts total, no follow-first).
 - Log the caption variant in log.csv so the test can be judged (comments, DM sends, clicks vs. "link in bio" posts).
 - From Dec 13, go back to "(link in bio)" unless Benji says to keep going.
