@@ -81,3 +81,10 @@ Benji's own past ads (the quality bar): gift list, notification, search bar, hid
   views_48h, shares, saves, comments, likes, keep_drop). Fill results for posts 48–72 h old from Buffer (`list_posts`
   includeMetrics). Rank by views, then shares+saves, then comments+likes.
 - Copy new videos to Benji's Mac: the "Heartbit video folder sync" scheduled task does it daily from `videos/`.
+
+## Comment-for-link (ManyChat, free plan, set up by Benji Dec 8)
+- Instagram only. One automation: comment "LOVE" on ONE chosen post → DM with the myheartbit.app link. Free plan = one
+  specific post per automation (no "any post"), no follow-first, 25 contacts max. Currently on the "he's not a words guy" story Reel.
+- So don't write "comment LOVE" in normal captions (it won't work on other posts); keep "link in bio" on Instagram.
+- If a post clearly takes off, tell Benji in the run's final line so the LOVE automation can be moved to it (needs his
+  ManyChat login in Claude's browser; the cloud run can't do it).
