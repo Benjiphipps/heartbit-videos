@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+/* iMessage-style chat hook (Dec 9). ?v=him swaps who's who. 432x768, render(t). */
+html,body{margin:0;width:432px;height:768px;overflow:hidden;background:#fff;font-family:-apple-system,'Inter','Helvetica Neue',Arial,sans-serif;color:#000}
+#top{position:absolute;left:0;right:0;top:86px;height:92px;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid #e5e5ea;background:#f9f9f9}
+#av{width:46px;height:46px;border-radius:50%;background:linear-gradient(#a5adb8,#868e99);color:#fff;font-weight:600;font-size:20px;display:flex;align-items:center;justify-content:center;margin-top:8px}
+#nm{font-size:13px;margin-top:5px}
+#back{position:absolute;left:14px;top:22px;color:#007aff;font-size:26px}
+#list{position:absolute;left:12px;right:12px;top:196px}
+.m{max-width:72%;padding:9px 14px;border-radius:19px;font-size:18px;line-height:1.25;margin:0 0 6px;clear:both;opacity:0;transform:translateY(8px) scale(.96)}
+.me{float:right;background:#0a84ff;color:#fff;border-bottom-right-radius:5px}
+.them{float:left;background:#e9e9eb;border-bottom-left-radius:5px}
+.typing{float:left;background:#e9e9eb;border-radius:19px;padding:12px 16px;clear:both;opacity:0;margin-bottom:6px}
+.typing i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8e8e93;margin:0 2px}
+.card{float:right;clear:both;width:250px;border-radius:18px;overflow:hidden;background:#e9e9eb;opacity:0;transform:translateY(8px) scale(.96);margin-top:4px}
+.card .img{height:132px;background:#0d2a1c;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font:14px 'Press Start 2P',monospace}
+.card .img svg{width:44px;height:40px}
+.card .t{padding:8px 12px 2px;font-weight:600;font-size:15px}
+.card .u{padding:0 12px 10px;color:#6e6e73;font-size:13px}
+.rd{clear:both;float:right;font-size:11px;color:#8e8e93;margin:2px 4px 0;opacity:0}
+@font-face{font-family:'Press Start 2P';src:url(ps2p.ttf)}
+</style></head><body>
+<div id="top"><span id="back">‹</span><div id="av"></div><div id="nm"></div></div>
+<div id="list"></div>
+<script>
+var HIM = /v=him/.test(location.search);
+var NAME = HIM ? 'Sam 🎄' : 'Maya 🎄', TO = HIM ? 'Sam' : 'Maya';
+var MSG = HIM ? [
+  ['me', 'what do you want for christmas'],
+  ['them', 'nothing. seriously'],
+  ['them', "I have everything I need"],
+  ['me', 'ok'],
+  ['them', '...unless it\'s something you can\'t just buy'],
+  ['me', 'say less'],
+] : [
+  ['me', 'what do you want for christmas'],
+  ['them', 'nothing. I mean it'],
+  ['me', 'ok'],
+  ['them', 'ok but if you DID get me something'],
+  ['them', "make it something you can't just buy"],
+  ['me', 'say less'],
+];
+document.getElementById('av').textContent = TO[0];
+document.getElementById('nm').textContent = NAME + ' ›';
+var L = document.getElementById('list'), els = [];
+var t = 0.5, times = [];
+MSG.forEach(function (m) {
+  if (m[0] === 'them') { var ty = document.createElement('div'); ty.className = 'typing'; ty.innerHTML = '<i></i><i></i><i></i>'; L.appendChild(ty); els.push([ty, t, t + 0.75, 'typing']); t += 0.75; }
+  var d = document.createElement('div'); d.className = 'm ' + m[0]; d.textContent = m[1]; L.appendChild(d); els.push([d, t, 99, 'msg']); t += 0.55 + m[1].length * 0.012;
+});
+t += 0.5;
+var c = document.createElement('div'); c.className = 'card';
+c.innerHTML = '<div class="img"><svg viewBox="0 0 11 10" shape-rendering="crispEdges"><path fill="#e8283c" d="M1 1h3v1H1zM7 1h3v1H7zM0 2h11v4H0zM1 6h9v1H1zM2 7h7v1H2zM3 8h5v1H3zM4 9h3v1H4z"/></svg>PLAY</div><div class="t">A game for ' + TO + ' ♥</div><div class="u">myheartbit.app · Tap to play.</div>';
+L.appendChild(c); els.push([c, t, 99, 'msg']);
+var rd = document.createElement('div'); rd.className = 'rd'; rd.textContent = 'Read 7:02 AM'; L.appendChild(rd); els.push([rd, t + 1.0, 99, 'fade']);
+window.END = t + 1.6;
+window.render = function (s) {
+  els.forEach(function (e) {
+    var el = e[0], a = e[1], b = e[2], k = Math.max(0, Math.min(1, (s - a) / 0.18));
+    if (e[3] === 'typing') { var on = s >= a && s < b; el.style.opacity = on ? 1 : 0; el.style.display = s < b ? 'block' : 'none';
+      [].forEach.call(el.children, function (i, j) { i.style.opacity = 0.35 + 0.65 * Math.max(0, Math.sin((s * 7) - j)); }); }
+    else if (e[3] === 'fade') { el.style.opacity = k; }
+    else { el.style.opacity = k; el.style.transform = 'translateY(' + (8 - 8 * k) + 'px) scale(' + (0.96 + 0.04 * k) + ')'; }
+  });
+};
+window.render(0);
+</script></body></html>

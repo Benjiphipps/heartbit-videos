@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+/* "how long each gift actually lasts" bar chart hook (Dec 9). ?v=him for him. 432x768, render(t). */
+html,body{margin:0;width:432px;height:768px;overflow:hidden;background:#fbfaf6;font-family:-apple-system,'Inter','Helvetica Neue',Arial,sans-serif;color:#1c1c1e}
+#h{position:absolute;left:22px;right:22px;top:118px;font-size:27px;font-weight:800;letter-spacing:-.4px;line-height:1.15}
+#rows{position:absolute;left:22px;right:22px;top:212px}
+.r{margin:0 0 18px;opacity:0}
+.l{font-size:18px;font-weight:600;display:flex;justify-content:space-between}
+.l span:last-child{color:#8e8e93;font-weight:500}
+.b{height:16px;border-radius:8px;background:#e5e5ea;margin-top:6px;overflow:hidden}
+.f{height:100%;width:0;border-radius:8px;background:#c7c7cc}
+.win .l span:first-child{color:#e8283c;font-weight:800}
+.win .l span:last-child{color:#e8283c;font-weight:800}
+.win .f{background:#e8283c}
+</style></head><body>
+<div id="h"></div><div id="rows"></div>
+<script>
+var HIM = /v=him/.test(location.search);
+var TITLE = HIM ? 'how long his christmas gift actually lasts ⏳' : 'how long her christmas gift actually lasts ⏳';
+var ROWS = HIM ? [
+  ['beard oil', '3 weeks', 0.10], ['socks', 'until the dryer eats one', 0.16], ['a hoodie', 'until I steal it', 0.22],
+  ['cologne', '4 months', 0.34], ['a video game about us', 'forever ♥', 1.0],
+] : [
+  ['flowers', '5 days', 0.06], ['a candle', '3 weeks', 0.12], ['chocolate', '1 evening, honestly', 0.03],
+  ['perfume', '4 months', 0.34], ['a video game about us', 'forever ♥', 1.0],
+];
+document.getElementById('h').textContent = TITLE;
+var R = document.getElementById('rows'), els = [];
+ROWS.forEach(function (r, i) { var d = document.createElement('div'); d.className = 'r' + (i === ROWS.length - 1 ? ' win' : '');
+  d.innerHTML = '<div class="l"><span></span><span></span></div><div class="b"><div class="f"></div></div>';
+  d.querySelector('.l span').textContent = r[0]; d.querySelectorAll('.l span')[1].textContent = r[1]; R.appendChild(d); els.push(d); });
+var T0 = 0.8, GAP = 1.0;
+window.END = T0 + (ROWS.length - 1) * GAP + 0.4 + 1.6;
+function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
+window.render = function (t) {
+  els.forEach(function (d, i) { var last = i === ROWS.length - 1, a = T0 + i * GAP + (last ? 0.4 : 0);
+    d.style.opacity = Math.max(0, Math.min(1, (t - a) / 0.15));
+    var w = ROWS[i][2] * ease((t - a - 0.1) / (last ? 1.1 : 0.5));
+    d.querySelector('.f').style.width = (w * 100) + '%';
+    if (last) d.querySelector('.b').style.overflow = 'visible';
+  });
+};
+window.render(0);
+</script></body></html>
