@@ -9,6 +9,27 @@ Read `video-kit/README.md` first and use its tools (serve.sh, captions.js, pagec
 templates in site/, story3d/). Don't build other video tools. Benji judged home-made tools lower quality (end card etc).
 Benji's own past ads (the quality bar): gift list, notification, search bar, hidden phone, tier list, receipt, how-it-works.
 
+## NEVER repost an idea Benji has already posted (Benji, Dec 9: "ur reposting the same ideas ive already posted")
+Every short video, photo post and story must be a NEW concept. These are taken; don't make another version of them:
+- gift list / crossed-out notes list ("make them a video game about us"), incl. as a photo carousel
+- tier list (D→S), Google-style search bar, gift receipt, "our Wrapped" / year-in-review recap, pause challenge,
+  groundhog speedrun loop, Christmas-morning lock-screen notification, hidden-phone trend
+- skits: "something small", "first date", "for him", "you don't have to get me anything" / "she/he doesn't want anything"
+- "impossible to shop for" talking video, how-it-works explainer
+- 3D stories: "Who are you?" (dementia), "he's not a words guy"
+- made Dec 9: iMessage chat ("what do you want for christmas" → link bubble, `kit-pages/chat.html`), "how long each
+  gift actually lasts" bar chart (`kit-pages/lasts.html`)
+Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
+(relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
+the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
+New hook pages: write them in the kit's style (432x768 page with `window.render(t)` and `window.END`, like
+`site/notes.html`), film with pagecap.js, and save a copy in `kit-pages/` here so later runs can see what exists.
+
+## On-screen "comment LOVE" (Benji, Dec 9: the text in the video too, toward the end)
+During the comment-LOVE test (through Dec 12), every Instagram copy of a video ends with the on-screen caption
+"comment LOVE for the link 💌" on the last game scene before the end card (make it with captions.js and `enc` like the
+other captions, then `fin` a separate `-ig` file). TikTok and Facebook copies keep a normal last caption.
+
 ## Every day
 1. Setup: `git clone --depth 1 -b video-kit https://github.com/Benjiphipps/heartbit /home/claude/hb-kit`;
    `cd /home/claude/hb-kit/video-kit && ./serve.sh` (re-run it if a capture says connection refused);
