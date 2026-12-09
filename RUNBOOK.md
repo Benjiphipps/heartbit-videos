@@ -22,7 +22,9 @@ Benji's own past ads (the quality bar): gift list, notification, search bar, hid
    reuse chars/scenes/phone/vox, register it in `src/index.jsx`, check stills first, then render:
    `CH=$(node -e "console.log(require('playwright').chromium.executablePath())")` (or the global playwright path), then
    `npx remotion still src/index.jsx S<date> st.png --frame=N --browser-executable="$CH" --gl=swiftshader` and
-   `npx remotion render src/index.jsx S<date> out.mp4 --browser-executable="$CH" --gl=swiftshader --concurrency=2`.
+   `npx remotion render src/index.jsx S<date> out.mp4 --browser-executable="$CH" --gl=swangle --concurrency=1` (Dec 9: swiftshader and
+   concurrency 2 gave tiled/garbled frames at shot changes in the full render, though stills looked fine; swangle + 1 tab is clean,
+   ~17 min for 44 s). Always check a 2-fps contact sheet of the FULL render, not only stills.
    35–70 s, an emotional turn where the Heartbit game on the phone is the hinge, end card like the original. Adults only,
    no real people or brands. Ideas: long-distance partner at the airport, night-shift nurse on her break, the secret
    present level hides a proposal, first Christmas after a hard year, the partner who's "impossible to shop for",
@@ -63,6 +65,8 @@ Benji's own past ads (the quality bar): gift list, notification, search bar, hid
 - Org `6b0a4f35d7162123556af22d` (account time America/Chicago; Benji is Denver, 1 hour behind; Chicago offset -06:00).
 - Channels: TikTok `6b17d91d5ead0a865d56e29e`, Instagram `6b17d8d65ead0a865d56df58` (`metadata.instagram = {type:"reel", shouldShareToFeed:true}`,
   add "(link in bio)"), Facebook Page `6b17d9025ead0a865d56e16c` (`metadata.facebook = {type:"reel"}`). Facebook can't do reminders.
+- Buffer `upload_asset` is refused (connector permission); attach media by raw URL instead: `assets:[{video:{id:null,url:<raw>,source:<raw>}}]`
+  (images the same with `image` + `metadata.altText`). Works for videos and multi-image photo posts.
 - Push videos to `videos/` here first, `curl` each raw link (must be 200):
   `https://raw.githubusercontent.com/Benjiphipps/heartbit-videos/main/videos/<file>.mp4`
 - Slots (Denver → Chicago dueAt): TikTok 11am/3pm/7pm = 12:00/16:00/20:00 (the 3 new short videos), TikTok 8:30pm = 21:30
