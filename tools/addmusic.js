@@ -22,6 +22,17 @@ var SONGS = {
   christmas: { bpm: 138, lead: "E5 - E5 - E5 - - - E5 - E5 - E5 - - - E5 - G5 - C5 - - D5 E5 - - - - - - - F5 - F5 - F5 - - F5 F5 - E5 - E5 - E5 E5 E5 - D5 - D5 - E5 - D5 - - - G5 - - - " +
     "E5 - E5 - E5 - - - E5 - E5 - E5 - - - E5 - G5 - C5 - - D5 E5 - - - - - - - F5 - F5 - F5 - - F5 F5 - E5 - E5 - E5 E5 G5 - G5 - F5 - D5 - C5 - - - - - - -",
     bass: "C3 C3 C3 C3 F2 C3 D3 G2 C3 C3 C3 C3 F2 C3 G2 C3", wave: "square", up: 0 },
+  deck: { bpm: 150, wave: "square", up: 0,
+    lead: "G5 - - F5 E5 - D5 - C5 - D5 - E5 - C5 - D5 E5 F5 D5 E5 - - D5 C5 - B4 - C5 - - - " +
+      "G5 - - F5 E5 - D5 - C5 - D5 - E5 - C5 - D5 E5 F5 D5 E5 - - D5 C5 - B4 - C5 - - - " +
+      "D5 - - E5 F5 - D5 - E5 - - F5 G5 - D5 - E5 F5 G5 - A5 B5 C6 - B5 - A5 - G5 - - - " +
+      "G5 - - F5 E5 - D5 - C5 - D5 - E5 - C5 - A5 A5 A5 A5 G5 - - F5 E5 - D5 - C5 - - -",
+    bass: "C3 G2 C3 C3 C3 G2 C3 C3 G2 C3 F2 G2 C3 G2 F2 C3" },
+  silent: { bpm: 96, wave: "sine", up: 12, soft: true,
+    lead: "G4 - - A4 G4 - E4 - - - - - G4 - - A4 G4 - E4 - - - - - D5 - - - D5 - B4 - - - - - C5 - - - C5 - G4 - - - - - " +
+      "A4 - - - A4 - C5 - - B4 A4 - G4 - - A4 G4 - E4 - - - - - A4 - - - A4 - C5 - - B4 A4 - G4 - - A4 G4 - E4 - - - - - " +
+      "D5 - - - D5 - F5 - - D5 B4 - C5 - - - - - E5 - - - - - C5 - G4 - E4 - G4 - - F4 D4 - C4 - - - - - - - - - - -",
+    bass: "C3 C3 C3 G2 G2 C3 C3 F2 F2 C3 C3 F2 F2 C3 G2 G2 C3 C3" },
   boss: { bpm: 172, wave: "square", up: 0, drive: true,
     lead: "A4 - C5 A4 E5 - D5 C5 B4 - G4 B4 D5 - C5 B4 A4 - C5 E5 A5 - G5 E5 F5 - E5 D5 E5 - - - " +
       "A4 A4 C5 A4 E5 E5 D5 C5 B4 B4 D5 B4 G5 F5 E5 D5 C5 - E5 G5 A5 - B5 C6 B5 - G5 - E5 - - - " +
@@ -45,8 +56,9 @@ var SONGS = {
     const noise = (at, d, v, hp) => { const s = AC.createBufferSource(), g = AC.createGain(), f = AC.createBiquadFilter(); s.buffer = NOISE; f.type = "highpass"; f.frequency.value = hp; g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(.0001, at + d); s.connect(f); f.connect(g); g.connect(OUT); s.start(at); s.stop(at + d + .02); };
     const LEAD = sg.lead.split(/\s+/), BASS = sg.bass.split(" "), K = Math.pow(2, sg.up / 12), e = 60 / sg.bpm / 2;
     for (let step = 0, at = .05; at < dur + .3; step++, at += e) {
-      const s = step % 8, st = step % 128, n = fq(LEAD[st]), bb = fq(BASS[st >> 3]);
-      if (n) toneAt(n * K, at, e * .9, sg.wave, sg.drive ? .024 : .028);
+      const s = step % 8, st = step % LEAD.length, n = fq(LEAD[st]), bb = fq(BASS[st >> 3]);
+      if (n) toneAt(n * K, at, sg.soft ? e * 2.6 : e * .9, sg.wave, sg.soft ? .06 : sg.drive ? .024 : .028);
+      if (sg.soft) { if (st % 6 === 0) toneAt(bb * K / 2, at, e * 5, "sine", .05); continue; }
       if (s % 2 === 0) toneAt(bb * K, at, e * 1.6, "triangle", .07);
       if (sg.drive && s % 2 === 1) toneAt(bb * K * 2, at, e * .5, "triangle", .04);
       if (s % 4 === 0 || (sg.drive && s % 2 === 0)) kick(at);
