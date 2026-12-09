@@ -26,8 +26,10 @@ New hook pages: write them in the kit's style (432x768 page with `window.render(
 `site/notes.html`), film with pagecap.js, and save a copy in `kit-pages/` here so later runs can see what exists.
 
 ## Comment LOVE versions (Benji, Dec 9; through Dec 12)
-- Instagram and Facebook only, about HALF of their posts each day (the rest get the normal video + "link in bio").
-  TikTok always gets the normal ending and caption.
+- Instagram only, about HALF of its posts each day (the rest get the normal video + "link in bio"). Facebook isn't
+  connected in ManyChat, so Facebook and TikTok always get the normal ending and caption.
+- ManyChat's free plan allows only 4 live automations (Benji's own "Auto-send links..." one included). At most 2 new
+  LOVE posts a day, and only when a slot is free; never leave a post asking for LOVE without a live automation.
 - A LOVE version: last game caption "comment LOVE for the link 💌", then the Heartbit end card WITHOUT the link:
   `endcard /home/claude/heartbit-videos/kit-pages/end-love.png` before `fin` (it says HEARTBIT where end.png says
   myheartbit.app). No link written anywhere in the video's captions or end card, and none in the post caption: the
