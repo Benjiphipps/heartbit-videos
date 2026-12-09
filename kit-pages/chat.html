@@ -2,7 +2,7 @@
 <style>
 /* iMessage-style chat hook (Dec 9). ?v=him swaps who's who. 432x768, render(t). */
 html,body{margin:0;width:432px;height:768px;overflow:hidden;background:#fff;font-family:-apple-system,'Inter','Helvetica Neue',Arial,sans-serif;color:#000}
-#top{position:absolute;left:0;right:0;top:86px;height:92px;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid #e5e5ea;background:#f9f9f9}
+#top{position:absolute;z-index:2;left:0;right:0;top:86px;height:92px;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid #e5e5ea;background:#f9f9f9}
 #av{width:46px;height:46px;border-radius:50%;background:linear-gradient(#a5adb8,#868e99);color:#fff;font-weight:600;font-size:20px;display:flex;align-items:center;justify-content:center;margin-top:8px}
 #nm{font-size:13px;margin-top:5px}
 #back{position:absolute;left:14px;top:22px;color:#007aff;font-size:26px}
@@ -12,15 +12,16 @@ html,body{margin:0;width:432px;height:768px;overflow:hidden;background:#fff;font
 .them{float:left;background:#e9e9eb;border-bottom-left-radius:5px}
 .typing{float:left;background:#e9e9eb;border-radius:19px;padding:12px 16px;clear:both;opacity:0;margin-bottom:6px}
 .typing i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8e8e93;margin:0 2px}
-.card{float:right;clear:both;width:250px;border-radius:18px;overflow:hidden;background:#e9e9eb;opacity:0;transform:translateY(8px) scale(.96);margin-top:4px}
+.card{float:right;clear:both;width:236px;border-radius:18px;overflow:hidden;background:#e9e9eb;opacity:0;transform:translateY(8px) scale(.96);margin-top:4px}
+.card img{display:block;width:236px;height:354px}
 .card .img{height:132px;background:#0d2a1c;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font:14px 'Press Start 2P',monospace}
 .card .img svg{width:44px;height:40px}
-.card .t{padding:8px 12px 2px;font-weight:600;font-size:15px}
-.card .u{padding:0 12px 10px;color:#6e6e73;font-size:13px}
+.card .t{padding:8px 12px 1px;font-weight:600;font-size:14px}
+.card .u{padding:0 12px 9px;color:#6e6e73;font-size:12px}
 .rd{clear:both;float:right;font-size:11px;color:#8e8e93;margin:2px 4px 0;opacity:0}
 @font-face{font-family:'Press Start 2P';src:url(ps2p.ttf)}
 </style></head><body>
-<div id="top"><span id="back">‹</span><div id="av"></div><div id="nm"></div></div>
+<div style="position:absolute;z-index:2;left:0;right:0;top:0;height:86px;background:#f9f9f9"></div><div id="top"><span id="back">‹</span><div id="av"></div><div id="nm"></div></div>
 <div id="list"></div>
 <script>
 var HIM = /v=him/.test(location.search);
@@ -50,10 +51,11 @@ MSG.forEach(function (m) {
 });
 t += 0.5;
 var c = document.createElement('div'); c.className = 'card';
-c.innerHTML = '<div class="img"><svg viewBox="0 0 11 10" shape-rendering="crispEdges"><path fill="#e8283c" d="M1 1h3v1H1zM7 1h3v1H7zM0 2h11v4H0zM1 6h9v1H1zM2 7h7v1H2zM3 8h5v1H3zM4 9h3v1H4z"/></svg>PLAY</div><div class="t">A game for ' + TO + ' ♥</div><div class="u">myheartbit.app · Tap to play.</div>';
+c.innerHTML = '<img src="' + (HIM ? 'og-sam.png' : 'og-maya.png') + '"><div class="t">A game for ' + TO + ' ♥</div><div class="u">myheartbit.app</div>';
 L.appendChild(c); els.push([c, t, 99, 'msg']);
 var rd = document.createElement('div'); rd.className = 'rd'; rd.textContent = 'Read 7:02 AM'; L.appendChild(rd); els.push([rd, t + 1.0, 99, 'fade']);
 window.END = t + 1.6;
+var SCROLL_AT = t, list = L;
 window.render = function (s) {
   els.forEach(function (e) {
     var el = e[0], a = e[1], b = e[2], k = Math.max(0, Math.min(1, (s - a) / 0.18));
@@ -62,6 +64,9 @@ window.render = function (s) {
     else if (e[3] === 'fade') { el.style.opacity = k; }
     else { el.style.opacity = k; el.style.transform = 'translateY(' + (8 - 8 * k) + 'px) scale(' + (0.96 + 0.04 * k) + ')'; }
   });
+  var e = Math.max(0, Math.min(1, (s - SCROLL_AT) / 0.35)); e = 1 - Math.pow(1 - e, 3);
+  var over = Math.max(0, c.offsetTop + c.offsetHeight + 40 - (700 - 196));
+  list.style.transform = 'translateY(' + (-over * e) + 'px)';
 };
 window.render(0);
 </script></body></html>
