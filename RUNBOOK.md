@@ -82,9 +82,10 @@ Benji's own past ads (the quality bar): gift list, notification, search bar, hid
   includeMetrics). Rank by views, then shares+saves, then comments+likes.
 - Copy new videos to Benji's Mac: the "Heartbit video folder sync" scheduled task does it daily from `videos/`.
 
-## Comment-for-link (ManyChat, free plan, set up by Benji Dec 8)
-- Instagram only. One automation: comment "LOVE" on ONE chosen post → DM with the myheartbit.app link. Free plan = one
-  specific post per automation (no "any post"), no follow-first, 25 contacts max. Currently on the "he's not a words guy" story Reel.
-- So don't write "comment LOVE" in normal captions (it won't work on other posts); keep "link in bio" on Instagram.
-- If a post clearly takes off, tell Benji in the run's final line so the LOVE automation can be moved to it (needs his
-  ManyChat login in Claude's browser; the cloud run can't do it).
+## Comment-for-link test (ManyChat, Dec 8–12, 2026; Benji: "test it for the next few")
+- Instagram captions through Dec 12 end with "comment LOVE and I'll DM you the link 💌" instead of "(link in bio)".
+  Keep the exact words "comment LOVE": the nightly Mac task ("Heartbit Mac sync + comment-LOVE", 9:33pm) finds sent
+  Instagram posts containing them and creates a ManyChat LOVE automation for each (free plan: one post per automation,
+  25 contacts total, no follow-first). Facebook and TikTok captions stay as they are (no automation there).
+- Log the caption variant in log.csv so the test can be judged (comments, DM sends, clicks vs. "link in bio" posts).
+- From Dec 13, go back to "(link in bio)" unless Benji says to keep going.
