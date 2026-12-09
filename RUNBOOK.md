@@ -25,10 +25,19 @@ the same format again. Cross-posting the same new video to Instagram/Facebook is
 New hook pages: write them in the kit's style (432x768 page with `window.render(t)` and `window.END`, like
 `site/notes.html`), film with pagecap.js, and save a copy in `kit-pages/` here so later runs can see what exists.
 
-## On-screen "comment LOVE" (Benji, Dec 9: the text in the video too, toward the end)
-During the comment-LOVE test (through Dec 12), every Instagram copy of a video ends with the on-screen caption
-"comment LOVE for the link 💌" on the last game scene before the end card (make it with captions.js and `enc` like the
-other captions, then `fin` a separate `-ig` file). TikTok and Facebook copies keep a normal last caption.
+## Comment LOVE versions (Benji, Dec 9; through Dec 12)
+- Instagram and Facebook only, about HALF of their posts each day (the rest get the normal video + "link in bio").
+  TikTok always gets the normal ending and caption.
+- A LOVE version: last game caption "comment LOVE for the link 💌", then the Heartbit end card WITHOUT the link:
+  `endcard /home/claude/heartbit-videos/kit-pages/end-love.png` before `fin` (it says HEARTBIT where end.png says
+  myheartbit.app). No link written anywhere in the video's captions or end card, and none in the post caption: the
+  caption ends "comment LOVE and I'll DM you the link 💌". Name the file `...-love-m.mp4`.
+  (To convert an existing -ig video: overlay end-love.png on its last 2.2 s with ffmpeg, audio copied.)
+- Log which posts are LOVE vs normal so the two can be compared.
+
+## Never the same video twice on one platform
+Each video goes to each platform at most once (Benji, Dec 9). The only exception: a video that performed well, posted
+again as a tested variation (new hook, cover, caption or audio), logged as such.
 
 ## Every day
 1. Setup: `git clone --depth 1 -b video-kit https://github.com/Benjiphipps/heartbit /home/claude/hb-kit`;
@@ -108,9 +117,9 @@ other captions, then `fin` a separate `-ig` file). TikTok and Facebook copies ke
 - Copy new videos to Benji's Mac: the "Heartbit video folder sync" scheduled task does it daily from `videos/`.
 
 ## Comment-for-link test (ManyChat, Dec 8–12, 2026; Benji: "test it for the next few")
-- Instagram captions through Dec 12 end with "comment LOVE and I'll DM you the link 💌" instead of "(link in bio)".
-  Keep the exact words "comment LOVE": the nightly Mac task ("Heartbit Mac sync + comment-LOVE", 9:33pm) finds sent
-  Instagram posts containing them and creates a ManyChat LOVE automation for each (free plan: one post per automation,
-  25 contacts total, no follow-first). Facebook and TikTok captions stay as they are (no automation there).
+- LOVE posts (about half of Instagram and Facebook, see "Comment LOVE versions") end their caption with "comment LOVE
+  and I'll DM you the link 💌" instead of "(link in bio)". Keep the exact words "comment LOVE": the nightly Mac task
+  ("Heartbit Mac sync + comment-LOVE", 9:33pm) finds sent Instagram and Facebook posts containing them and creates a
+  ManyChat LOVE automation for each (free plan: one post per automation, 25 contacts total, no follow-first).
 - Log the caption variant in log.csv so the test can be judged (comments, DM sends, clicks vs. "link in bio" posts).
 - From Dec 13, go back to "(link in bio)" unless Benji says to keep going.
