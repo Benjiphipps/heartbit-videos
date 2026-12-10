@@ -1,0 +1,88 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=432,initial-scale=1">
+<!-- "day 5 of silence" gift-grievance flip (Dec 10). ?v=him swaps who made it. window.render(t), window.END -->
+<style>
+@font-face{font-family:'PS';src:url(/fonts/PressStart2P-Regular.ttf)}
+@font-face{font-family:'VT';src:url(/fonts/VT323-Regular.ttf)}
+@font-face{font-family:'IN';src:url(/fonts/Inter-ExtraBold.otf)}
+html,body{margin:0;width:432px;height:768px;overflow:hidden;background:#0d0a1f}
+#bg{position:absolute;left:0;top:0;image-rendering:pixelated}
+.ch{position:absolute;bottom:236px}
+.ch svg{display:block;image-rendering:pixelated}
+#a{left:96px}#b{left:240px}
+.shadow{position:absolute;bottom:228px;height:8px;width:70px;background:rgba(0,0,0,.35)}
+#counter{position:absolute;left:18px;right:18px;top:104px;text-align:center;font-family:'PS';color:#fff;font-size:21px;line-height:1.5;text-shadow:3px 3px 0 #000}
+#counter s{text-decoration:none;position:relative}
+#counter s:after{content:'';position:absolute;left:-4px;right:-4px;top:45%;height:5px;background:#ff3b30;transform-origin:left;transform:scaleX(var(--k,0))}
+#new{position:absolute;left:18px;right:18px;top:150px;text-align:center;font-family:'PS';color:#ffd84d;font-size:15px;line-height:1.6;text-shadow:3px 3px 0 #000}
+#txt{position:absolute;left:22px;right:22px;top:200px;text-align:center;font-family:'IN',sans-serif;font-size:24px;line-height:1.25;color:#fff;-webkit-text-stroke:0;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 3px 0 #000}
+.dots{position:absolute;font-family:'PS';font-size:14px;color:#fff;background:#14091f;border:3px solid #fff;padding:6px 8px;bottom:352px}
+#gift{position:absolute;left:184px;width:64px;height:56px;bottom:236px}
+#gift .box{position:absolute;left:0;bottom:0;width:64px;height:44px;background:#e2403f;border:4px solid #14091f;box-sizing:border-box}
+#gift .lid{position:absolute;left:-6px;bottom:42px;width:76px;height:16px;background:#ff5a5a;border:4px solid #14091f;box-sizing:border-box}
+#gift .rib{position:absolute;left:26px;bottom:0;width:12px;height:58px;background:#ffd84d}
+#tag{position:absolute;left:40px;right:40px;bottom:384px;background:#ffd84d;color:#14091f;border:4px solid #14091f;box-shadow:6px 6px 0 #000;text-align:center;padding:12px 8px 14px;font-family:'PS';font-size:13px;line-height:1.7;opacity:0}
+.spark{position:absolute;width:8px;height:8px;background:#fff;opacity:0}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div class="shadow" style="left:109px"></div><div class="shadow" style="left:253px"></div>
+<div class="ch" id="a"></div><div class="ch" id="b"></div>
+<div class="dots" id="d1" style="left:70px">...</div><div class="dots" id="d2" style="left:290px">...</div>
+<div id="gift"><div class="box"></div><div class="rib"></div><div class="lid"></div></div>
+<div id="tag">A VIDEO GAME<br>ABOUT US ♥</div>
+<div id="counter"><s id="c1">DAY 5 OF SILENCE</s></div>
+<div id="new"></div>
+<div id="txt"></div>
+<script src="/themes.js"></script>
+<script>
+var L = window.LoveSite, PX = L.PIXFX(), bgL = PX.Layer(document.getElementById('bg'));
+bgL.size(432, 768);
+var S = PX.S, SH = Math.round(445 / S);
+var HIM = /v=him/.test(location.search);
+// a = the one telling the story (left), b = the partner who made the game (right)
+document.getElementById('a').innerHTML = L.sprite(HIM ? L.DEF_ME : L.DEF_THEM, 96);
+document.getElementById('b').innerHTML = L.sprite(HIM ? L.DEF_THEM : L.DEF_ME, 96);
+var LINE1 = HIM ? "because I got her the thing she's wanted all year… and this is what she got me" : "because I got him the console he's wanted all year… and this is what he got me";
+var NEW = "DAY 5 OF NOT BEING ABLE<br>TO TALK ABOUT IT<br>WITHOUT CRYING";
+var $ = function (id) { return document.getElementById(id); };
+var sparks = [];
+for (var i = 0; i < 12; i++) { var s = document.createElement('div'); s.className = 'spark'; document.body.appendChild(s); sparks.push(s); }
+function clamp(v) { return Math.max(0, Math.min(1, v)); }
+function easeOut(k) { k = clamp(k); return 1 - Math.pow(1 - k, 3); }
+function type(full, t0, cps, t) { var n = Math.max(0, Math.floor((t - t0) * cps)); return full.slice(0, Math.min(full.length, n)); }
+window.render = function (t) {
+  bgL.clear(); PX.scene(bgL, 'stars', 'christmas', t, 0, 0, SH, false, 0);
+  for (var y = SH; y < bgL.H; y++) bgL.d.copyWithin(y * bgL.W, (SH - 1) * bgL.W, SH * bgL.W);
+  bgL.flush();
+  // back to back, arms crossed energy: a faces left, b faces right; turn to each other when the gift opens
+  var open = t >= 3.2, turn = t >= 3.6;
+  $('a').style.transform = 'scaleX(' + (turn ? 1 : -1) + ')';
+  $('b').style.transform = 'scaleX(' + (turn ? 1 : -1) + ') translateY(' + (turn ? -Math.round(Math.abs(Math.sin((t - 3.6) * 7)) * 2) * 3 : 0) + 'px)';
+  $('d1').style.opacity = !turn && Math.floor(t * 2) % 2 === 0 ? 1 : 0;
+  $('d2').style.opacity = !turn && Math.floor(t * 2 + 1) % 2 === 0 ? 1 : 0;
+  // the "because…" line
+  $('txt').textContent = t < 3.3 ? type(LINE1, 0.3, 42, t) : '';
+  // gift drops in at 2.6, lid pops at 3.2
+  var drop = easeOut((t - 2.5) / 0.35);
+  $('gift').style.opacity = t >= 2.5 ? 1 : 0;
+  $('gift').style.transform = 'translateY(' + (-260 * (1 - drop)) + 'px)';
+  var lid = document.querySelector('#gift .lid');
+  var lk = easeOut((t - 3.2) / 0.3);
+  lid.style.transform = 'translate(' + (lk * 40) + 'px,' + (-lk * 70) + 'px) rotate(' + (lk * 40) + 'deg)';
+  lid.style.opacity = 1 - clamp((t - 3.5) / 0.2);
+  var tg = easeOut((t - 3.35) / 0.3);
+  $('tag').style.opacity = tg; $('tag').style.transform = 'scale(' + (0.6 + 0.4 * tg) + ')';
+  sparks.forEach(function (s, i) {
+    var k = (t - 3.25) / 0.6; if (k < 0 || k > 1) { s.style.opacity = 0; return; }
+    var a = i / sparks.length * Math.PI * 2, r = 30 + k * 120;
+    s.style.left = (216 + Math.cos(a) * r) + 'px'; s.style.top = (500 - Math.sin(a) * r * 0.8) + 'px'; s.style.opacity = 1 - k;
+    s.style.background = ['#ffd84d', '#ff4d8d', '#fff'][i % 3];
+  });
+  // the counter gets crossed out, the new line types in
+  var sk = clamp((t - 4.2) / 0.25);
+  $('c1').style.setProperty('--k', sk); $('c1').style.color = sk >= 1 ? '#9a94b0' : '#fff';
+  var nw = NEW.replace(/<br>/g, '\n'), shown = type(nw, 4.5, 40, t);
+  $('new').innerHTML = shown.replace(/\n/g, '<br>');
+};
+window.END = 7.6;
+window.render(0);
+</script></body></html>
