@@ -19,6 +19,10 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
 - 3D stories: "Who are you?" (dementia), "he's not a words guy"
 - made Dec 9: iMessage chat ("what do you want for christmas" → link bubble, `kit-pages/chat.html`), "how long each
   gift actually lasts" bar chart (`kit-pages/lasts.html`)
+- made Dec 10: "day 5 of silence" gift-grievance flip (`kit-pages/silence.html`), gift red flag / green flag cards
+  (`kit-pages/flags.html`), "christmas_gift.exe has stopped working" retro error popups + install bar (`kit-pages/exe.html`),
+  photo carousel "couples edition: who's most likely to…" (`kit-pages/likely.html`), 3D story "Night shift" (nurse on
+  Christmas Eve, "look outside at 7", `story3d/src/S20261210.jsx` in the kit clone, not pushed)
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
 the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
