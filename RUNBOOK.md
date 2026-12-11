@@ -26,7 +26,7 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
 - MADE Dec 10 in Benji's own session: 3D story "Silent Treatment" (Christmas Eve mid-fight: a door slams, the flat as a
   dollhouse under a fighting-game HUD, WHO SPEAKS FIRST LOSES; he sends her a Heartbit; the boss asks "Who was right about
   tonight's fight?" and both answers say YOU; the secret level says COME TO THE KITCHEN; burnt pancakes; DRAW / NOBODY
-  LOST), `videos/2026-12-10_story-silenttreatment.mp4`, 67.7 s, no dialogue, has its OWN sound baked in (original theme +
+  LOST), `videos/2026-12-10_story-silenttreatment.mp4`, 67.7 s, game-style talk boxes with voice blips (updated Dec 11: both "...", her laugh, both say I'M SORRY at once = the DRAW; no recorded voices), has its OWN sound baked in (original theme +
   game sounds, made in code: do not add a track), not posted. SCHEDULED (see 'Benji's stories go first'). No fight / silent-treatment / fighting-game-HUD stories.
 - made Dec 9: iMessage chat ("what do you want for christmas" → link bubble, `kit-pages/chat.html`), "how long each
   gift actually lasts" bar chart (`kit-pages/lasts.html`)
