@@ -16,7 +16,7 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   groundhog speedrun loop, Christmas-morning lock-screen notification, hidden-phone trend
 - skits: "something small", "first date", "for him", "you don't have to get me anything" / "she/he doesn't want anything"
 - "impossible to shop for" talking video, how-it-works explainer
-- 3D stories: "Who are you?" (dementia), "he's not a words guy"
+- 3D stories: "Who are you?" (dementia), "he's not a words guy", "no gifts this year" (new parents), "night shift" (nurse); RESERVED for Benji: "The Save File" (stranded at the airport on Christmas Eve, secret level says LOOK UP, he is at the gate with a ring): no airport or proposal stories
 - made Dec 9: iMessage chat ("what do you want for christmas" → link bubble, `kit-pages/chat.html`), "how long each
   gift actually lasts" bar chart (`kit-pages/lasts.html`)
 - made Dec 10: "day 5 of silence" gift-grievance flip (`kit-pages/silence.html`), gift red flag / green flag cards
