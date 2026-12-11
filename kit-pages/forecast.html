@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- "christmas morning forecast" TV weather report (Dec 11, wild idea): socks clouds, gift card drizzle, a link arrives, 100% tears, severe feelings warning. ?v=him for him. window.render(t), window.END -->
+<style>
+@font-face{font-family:'PS';src:url(/fonts/PressStart2P-Regular.ttf)}
+@font-face{font-family:'VT';src:url(/fonts/VT323-Regular.ttf)}
+@font-face{font-family:'IN';src:url(/fonts/Inter-ExtraBold.otf)}
+html,body{margin:0;width:432px;height:768px;overflow:hidden;background:#0f4fa8;font-family:'VT',monospace}
+#hook{position:absolute;left:14px;right:14px;top:104px;text-align:center;font-family:'IN',sans-serif;font-size:26px;line-height:1.18;color:#fff;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 3px 0 #000}
+#tv{position:absolute;left:18px;right:18px;top:186px;height:414px;background:#0a2a5c;border:4px solid #000;box-shadow:6px 6px 0 #000;overflow:hidden}
+#hd{height:40px;background:#ffd84d;border-bottom:4px solid #000;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-family:'PS';font-size:10px;color:#0a1a33}
+#live{background:#e0201c;color:#fff;padding:4px 6px;border:2px solid #000}
+#loc{font-family:'PS';font-size:9px;color:#9fd0ff;padding:10px 12px 4px;letter-spacing:1px}
+.row{display:flex;align-items:center;gap:10px;margin:6px 10px;padding:6px 8px;background:#123a78;border:3px solid #000;opacity:0;transform:translateX(30px)}
+.row .ic{flex:none;font-size:34px;width:44px;text-align:center}
+.row .tm{flex:none;width:62px;font-family:'PS';font-size:10px;color:#ffd84d;line-height:1.4}
+.row .tx{font-size:23px;line-height:1;color:#fff}
+.row .pc{flex:none;margin-left:auto;font-family:'PS';font-size:12px;color:#9fd0ff}
+.row.hot{background:#b3122a}
+.row.hot .pc{color:#fff}
+#warn{position:absolute;left:0;right:0;bottom:0;height:64px;background:#e0201c;border-top:4px solid #000;opacity:0}
+#warn .k{font-family:'PS';font-size:11px;color:#ffd84d;padding:8px 10px 0;text-shadow:2px 2px 0 #000}
+#warn .s{position:absolute;top:30px;white-space:nowrap;font-size:24px;color:#fff}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="hook"></div>
+<div id="tv"><div id="hd"><span>HEARTBIT WEATHER</span><span id="live">● LIVE</span></div>
+  <div id="loc"></div><div id="rows"></div>
+  <div id="warn"><div class="k">⚠ SEVERE FEELINGS WARNING</div><div class="s" id="tick"></div></div>
+</div>
+<script>
+var HIM = /v=him/.test(location.search), P = HIM ? 'him' : 'her', S = HIM ? 'he' : 'she';
+var R = [
+  ['☁️', '7:00<br>AM', 'cloudy with a<br>chance of socks', '80%'],
+  ['🌦️', '8:00<br>AM', 'light gift card<br>drizzle', '60%'],
+  ['📱', '9:00<br>AM', 'a link arrives<br>"tap to play"', '1 NEW'],
+  ['🌧️', '9:01<br>AM', 'heavy tears.<br>bring tissues', '100%'],
+];
+var rows = document.getElementById('rows'), E = [];
+R.forEach(function (r, i) {
+  var d = document.createElement('div'); d.className = 'row' + (i === 3 ? ' hot' : '');
+  d.innerHTML = '<span class="ic">' + r[0] + '</span><span class="tm">' + r[1] + '</span><span class="tx">' + r[2] + '</span><span class="pc">' + r[3] + '</span>';
+  rows.appendChild(d); E.push(d);
+});
+document.getElementById('loc').textContent = 'CHRISTMAS MORNING · ' + (HIM ? 'HIS' : 'HER') + ' HOUSE';
+document.getElementById('tick').textContent = S + "'s playing a video game about the two of you.   " + S + "'s on the final boss.   it's a quiz about you.   ";
+function clamp(v) { return Math.max(0, Math.min(1, v)); }
+var T0 = 0.7, GAP = 1.05, TW = T0 + 4 * GAP + 0.3;
+window.render = function (t) {
+  document.getElementById('hook').innerHTML = 'christmas morning forecast<br>for ' + (HIM ? 'his' : 'her') + ' house 🎄';
+  E.forEach(function (e, i) {
+    var k = clamp((t - T0 - i * GAP) / 0.18);
+    e.style.opacity = k; e.style.transform = 'translateX(' + (30 * (1 - k)) + 'px)';
+  });
+  var w = document.getElementById('warn'), wk = t >= TW ? 1 : 0;
+  w.style.opacity = wk;
+  document.getElementById('tick').style.left = (12 - Math.max(0, t - TW - 1.4) * 70) + 'px';
+  document.getElementById('live').style.visibility = Math.floor(t * 2) % 2 ? 'hidden' : 'visible';
+};
+window.END = TW + 3.2;
+window.render(0);
+</script></body></html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Photo ad (Dec 11): "14 days to christmas" advent-calendar countdown carousel. ?s=1..4 &f=tt (432x768) | ig (432x540) &n=days -->
+<style>
+@font-face{font-family:'PS';src:url(/fonts/PressStart2P-Regular.ttf)}
+@font-face{font-family:'VT';src:url(/fonts/VT323-Regular.ttf)}
+@font-face{font-family:'IN';src:url(/fonts/Inter-ExtraBold.otf)}
+html,body{margin:0;overflow:hidden;background:#0b2a1e}
+#bg{position:absolute;left:0;top:0;image-rendering:pixelated}
+.wrap{position:absolute;inset:0}
+.q{position:absolute;left:20px;right:20px;text-align:center;font-family:'IN',sans-serif;color:#fff;font-size:30px;line-height:1.15;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 4px 0 #000}
+.k{position:absolute;left:0;right:0;text-align:center;font-family:'PS';font-size:12px;color:#ffd84d;text-shadow:2px 2px 0 #000;letter-spacing:1px}
+.cal{position:absolute;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#c8102e;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:10px}
+.d{position:relative;background:#f4ead2;border:3px solid #000;font-family:'PS';color:#14091f;text-align:center}
+.d.x{background:#9a9384;color:#5b564d}
+.d.x:after{content:'✕';position:absolute;inset:0;color:#c8102e;font-family:'IN';}
+.d.big{background:#ffd84d;outline:4px solid #fff;z-index:2;transform:scale(1.18)}
+.d.xmas{background:#2fd06b}
+.swipe{position:absolute;right:20px;font-family:'PS';font-size:11px;color:#fff;text-shadow:2px 2px 0 #000}
+.shot{position:absolute;border:4px solid #fff;box-shadow:6px 6px 0 #000;background:#000;overflow:hidden}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cta{position:absolute;left:24px;right:24px;text-align:center;font-family:'PS';color:#fff;line-height:1.7;text-shadow:3px 3px 0 #000}
+.url{display:inline-block;background:#ff4d8d;color:#fff;font-family:'PS';font-size:16px;padding:10px 14px;border:3px solid #fff;box-shadow:5px 5px 0 #000}
+.bub{position:absolute;background:#e9e9eb;border-radius:18px;padding:8px;box-shadow:4px 4px 0 #000;border:3px solid #000}
+.bub img{display:block;width:100%;border-radius:10px}
+.bub .cap{font-family:-apple-system,'Inter',Arial,sans-serif;font-size:13px;color:#1c1c1e;padding:6px 4px 2px;font-weight:600}
+.bub .cap small{display:block;font-weight:400;color:#6b6b70}
+.tag{position:absolute;font-family:'PS';font-size:11px;color:#14091f;background:#ffd84d;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:8px 10px;white-space:nowrap}
+</style></head><body>
+<canvas id="bg"></canvas><div class="wrap" id="w"></div>
+<script src="/themes.js"></script>
+<script>
+var P = new URLSearchParams(location.search), S = +P.get('s') || 1, IG = P.get('f') === 'ig', N = +P.get('n') || 14;
+var W = 432, H = IG ? 540 : 768;
+document.documentElement.style.width = document.body.style.width = W + 'px';
+document.documentElement.style.height = document.body.style.height = H + 'px';
+var L = window.LoveSite, PX = L.PIXFX(), bgL = PX.Layer(document.getElementById('bg'));
+bgL.size(W, H);
+var SC = PX.S, SKY = Math.ceil(H / SC) + 40;
+bgL.clear(); PX.scene(bgL, 'stars', 'christmas', 0.3, IG ? 30 : 0, 0, SKY, false, 3);
+for (var y = SKY; y < bgL.H; y++) bgL.d.copyWithin(y * bgL.W, (SKY - 1) * bgL.W, SKY * bgL.W);
+bgL.flush();
+var w = document.getElementById('w');
+var TOP = IG ? 34 : 110, BOT = IG ? 34 : 190;
+function el(cls, html, css) { var d = document.createElement('div'); d.className = cls; d.innerHTML = html; Object.assign(d.style, css || {}); w.appendChild(d); return d; }
+if (S === 1) {
+  el('k', N + ' DAYS TO GO', { top: TOP + 'px' });
+  el('q', N + ' days to christmas<br>and you still don\'t<br>have their gift 😬', { top: (TOP + 28) + 'px', fontSize: IG ? '30px' : '34px' });
+  var cw = IG ? 300 : 340, cs = (cw - 20 - 24) / 5;
+  var cal = el('cal', '', { left: (W - cw) / 2 + 'px', top: (IG ? 200 : 270) + 'px', width: (cw - 28) + 'px' });
+  var today = 25 - N;
+  for (var i = 1; i <= 25; i++) {
+    var d = document.createElement('div');
+    d.className = 'd' + (i < today ? ' x' : i === today ? ' big' : i === 25 ? ' xmas' : '');
+    var ch = IG ? cs * 0.72 : cs * 0.82; d.style.height = ch + 'px';
+    d.style.fontSize = (i === today ? 14 : 11) + 'px';
+    d.style.lineHeight = ch + 'px';
+    d.textContent = i === 25 ? '🎄' : i;
+    cal.appendChild(d);
+  }
+  el('swipe', 'SWIPE ▶', { bottom: (IG ? BOT : BOT - 40) + 'px' });
+} else if (S === 2) {
+  el('k', 'THE GOOD NEWS', { top: TOP + 'px' });
+  el('q', 'this one doesn\'t ship.<br>it arrives as a link.', { top: (TOP + 28) + 'px', fontSize: IG ? '28px' : '32px' });
+  var bw = IG ? 180 : 210;
+  el('bub', '<img src="og-maya.png"><div class="cap">A game for Maya ♥<small>Tap to play.</small></div>', { left: (W - bw) / 2 + 'px', top: (IG ? 162 : 250) + 'px', width: bw + 'px' });
+  el('tag', 'EVEN CHRISTMAS MORNING', { left: '50%', transform: 'translateX(-50%) rotate(-3deg)', top: (IG ? 138 : 226) + 'px', zIndex: 3 });
+  el('swipe', 'SWIPE ▶', { bottom: (IG ? 8 : BOT - 30) + 'px' });
+} else if (S === 3) {
+  el('k', 'WHAT THEY GET', { top: TOP + 'px' });
+  el('q', 'a video game<br>about the two of you', { top: (TOP + 28) + 'px', fontSize: IG ? '28px' : '32px' });
+  var sw = IG ? 150 : 180, sh = IG ? 268 : 320, sy = IG ? 140 : 230;
+  el('shot', '<img src="pa/level-her.jpg">', { left: (W / 2 - sw - 8) + 'px', top: sy + 'px', width: sw + 'px', height: sh + 'px', transform: 'rotate(-3deg)' });
+  el('shot', '<img src="pa/boss-her.jpg">', { left: (W / 2 + 8) + 'px', top: (sy + 14) + 'px', width: sw + 'px', height: sh + 'px', transform: 'rotate(3deg)' });
+  el('tag', 'YOUR PHOTOS = THE LEVELS', { left: '22px', top: (sy + sh - 10) + 'px', transform: 'rotate(-2deg)', zIndex: 3, fontSize: '9px' });
+  el('tag', 'FINAL BOSS = A QUIZ ABOUT YOU', { right: '22px', top: (sy + sh + 34) + 'px', transform: 'rotate(2deg)', zIndex: 3, fontSize: '9px' });
+  el('swipe', 'SWIPE ▶', { bottom: (IG ? 8 : BOT - 30) + 'px' });
+} else {
+  el('k', N + ' DAYS IS PLENTY', { top: TOP + 'px' });
+  var sw2 = IG ? 150 : 190, sh2 = IG ? 266 : 338;
+  el('shot', '<img src="pa/love-her.jpg">', { left: (W - sw2) / 2 + 'px', top: (TOP + 30) + 'px', width: sw2 + 'px', height: sh2 + 'px' });
+  var ty = TOP + 30 + sh2 + (IG ? 26 : 34);
+  el('cta', '<div style="font-size:' + (IG ? 12 : 14) + 'px">MAKE THEIRS ▶</div><div style="margin-top:12px"><span class="url">myheartbit.app</span></div><div style="font-size:10px;margin-top:14px;color:#ffd84d">$12 FOR A YEAR · $24 FOREVER</div>', { top: ty + 'px' });
+}
+</script></body></html>

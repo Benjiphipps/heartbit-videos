@@ -41,6 +41,11 @@ var SONGS = {
     lead: "G4 - C5 - - C5 C5 - D5 - E5 - - E5 E5 - E5 - D5 E5 F5 - B4 - D5 - C5 - - - - - G5 - G5 E5 A5 - G5 - G5 F5 F5 - F5 - F5 D5 G5 - F5 - F5 E5 E5 - - - - - " +
       "G4 - C5 - - C5 C5 - D5 - E5 - - E5 E5 - E5 - D5 E5 F5 - B4 - D5 - C5 - - - - - - - - - - -",
     bass: "C3 C3 G2 C3 C3 G2 F2 G2 C3 C3 C3 G2 C3 C3" },
+  jolly: { bpm: 132, wave: "square", up: 0,
+    lead: "E5 E5 E5 E5 D5 D5 D5 - C5 C5 C5 C5 E5 - - - A4 A4 A4 A4 G4 G4 G4 - D5 D5 E5 D5 G5 - - - " +
+      "E5 E5 E5 E5 D5 D5 D5 - C5 C5 C5 C5 E5 - - - A4 A4 A4 A4 G4 G4 G4 - D5 D5 E5 D5 C5 - - - " +
+      "F5 F5 F5 F5 E5 E5 E5 - D5 D5 D5 D5 G5 - - - E5 E5 E5 E5 D5 D5 D5 - C5 C5 D5 E5 C5 - - - ",
+    bass: "C3 G2 A2 E2 C3 G2 D3 G2 C3 G2 A2 E2 C3 G2 G2 C3 F2 C3 G2 C3 F2 C3 G2 C3" },
   boss: { bpm: 172, wave: "square", up: 0, drive: true,
     lead: "A4 - C5 A4 E5 - D5 C5 B4 - G4 B4 D5 - C5 B4 A4 - C5 E5 A5 - G5 E5 F5 - E5 D5 E5 - - - " +
       "A4 A4 C5 A4 E5 E5 D5 C5 B4 B4 D5 B4 G5 F5 E5 D5 C5 - E5 G5 A5 - B5 C6 B5 - G5 - E5 - - - " +

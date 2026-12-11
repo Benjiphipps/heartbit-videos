@@ -1,0 +1,118 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- "the claw machine of christmas gifts" (Dec 11): the claw drops roses / candle / socks, then wins "a video game about us" (real game title screen). ?v=him for him. window.render(t), window.END -->
+<style>
+@font-face{font-family:'PS';src:url(/fonts/PressStart2P-Regular.ttf)}
+@font-face{font-family:'VT';src:url(/fonts/VT323-Regular.ttf)}
+@font-face{font-family:'IN';src:url(/fonts/Inter-ExtraBold.otf)}
+html,body{margin:0;width:432px;height:768px;overflow:hidden;background:#0b1430;font-family:'VT',monospace}
+#hook{position:absolute;left:14px;right:14px;top:104px;text-align:center;font-family:'IN',sans-serif;font-size:27px;line-height:1.18;color:#fff;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 3px 0 #000;z-index:4}
+#cab{position:absolute;left:22px;right:22px;top:196px;height:420px;background:#c8102e;border:4px solid #000;box-shadow:6px 6px 0 #000}
+#marq{position:absolute;left:0;right:0;top:0;height:34px;background:#ffd84d;border-bottom:4px solid #000;font-family:'PS';font-size:12px;line-height:34px;text-align:center;color:#14091f;letter-spacing:1px}
+#glass{position:absolute;left:14px;right:14px;top:48px;height:300px;background:#123a2c;border:4px solid #000;overflow:hidden}
+#glass:before{content:'';position:absolute;left:10px;top:8px;width:12px;height:120px;background:rgba(255,255,255,.18)}
+#rail{position:absolute;left:0;right:0;top:0;height:10px;background:#7a7a86;border-bottom:3px solid #000}
+#claw{position:absolute;top:10px;width:60px;margin-left:-30px}
+#rope{width:4px;margin:0 auto;background:#d0d0d8}
+#head{width:34px;height:14px;margin:0 auto;background:#d0d0d8;border:3px solid #000}
+.fing{position:absolute;width:6px;height:24px;background:#d0d0d8;border:3px solid #000;top:0}
+.prize{position:absolute;width:64px;height:66px;margin-left:-32px;text-align:center}
+.prize .ic{font-size:34px;line-height:40px;display:block}
+.prize .lb{font-family:'PS';font-size:6px;color:#fff;text-shadow:1px 1px 0 #000;display:block;margin-top:2px;white-space:nowrap}
+.prize.win .ic{width:44px;height:36px;margin:2px auto 0;background:#2b2b38;border:3px solid #000;border-radius:3px;position:relative;font-size:0}
+.prize.win .ic:after{content:'♥';position:absolute;left:0;right:0;top:4px;font-size:20px;line-height:24px;color:#ff4d8d;font-family:'PS'}
+.prize.win{filter:drop-shadow(0 0 8px #ffd84d)}
+#pile{position:absolute;left:0;right:0;bottom:0;height:22px;background:#0d281f}
+#ctl{position:absolute;left:0;right:0;top:356px;height:56px}
+#joy{position:absolute;left:60px;top:8px;width:16px;height:30px;background:#000}
+#joy:before{content:'';position:absolute;left:-8px;top:-14px;width:32px;height:28px;border-radius:50%;background:#ffd84d;border:3px solid #000}
+#btn{position:absolute;right:66px;top:12px;width:40px;height:30px;border-radius:50%;background:#2fd06b;border:3px solid #000}
+#coins{position:absolute;left:0;right:0;top:20px;text-align:center;font-family:'PS';font-size:10px;color:#fff;text-shadow:2px 2px 0 #000}
+#say{position:absolute;left:50px;right:50px;top:392px;z-index:3;background:#000;border:3px solid #fff;padding:8px 4px;text-align:center;font-family:'PS';font-size:12px;line-height:1.7;color:#fff;text-shadow:2px 2px 0 #000}
+#say b{color:#ff6b6b}
+#win{position:absolute;inset:0;background:#0b1430;opacity:0;z-index:6}
+#win .k{position:absolute;left:0;right:0;top:112px;text-align:center;font-family:'PS';font-size:20px;color:#ffd84d;text-shadow:3px 3px 0 #000}
+#win img{position:absolute;left:116px;top:160px;width:200px;height:356px;object-fit:cover;border:4px solid #fff;box-shadow:6px 6px 0 #000}
+#win .t{position:absolute;left:10px;right:10px;top:540px;text-align:center;font-family:'PS';font-size:13px;line-height:1.8;color:#fff;text-shadow:3px 3px 0 #000}
+#win .t small{display:block;font-size:10px;color:#ffd84d}
+</style></head><body>
+<div id="hook"></div>
+<div id="cab"><div id="marq">★ GIFT GRABBER ★</div>
+  <div id="glass"><div id="rail"></div><div id="pile"></div><div id="prizes"></div>
+    <div id="claw"><div id="rope"></div><div id="head"></div><div class="fing" id="fl"></div><div class="fing" id="fr"></div></div></div>
+  <div id="ctl"><div id="joy"></div><div id="coins">1 TRY LEFT</div><div id="btn"></div></div>
+</div>
+<div id="say"></div>
+<div id="win"><div class="k">YOU WON!</div><img id="wimg"><div class="t" id="wt"></div></div>
+<script>
+var HIM = /v=him/.test(location.search), P = HIM ? 'him' : 'her';
+document.getElementById('wimg').src = 'pa/title-' + P + '.jpg';
+var PR = HIM ? [
+  ['🧴', 'COLOGNE', 'he owns 6. wears 1.'],
+  ['🎮', 'CONTROLLER', 'player 2 again?'],
+  ['🎁', '', ''],
+  ['🧦', 'SOCKS', 'he has a drawer.'],
+  ['', 'OUR GAME', ''],
+] : [
+  ['🌹', 'ROSES', 'wilted by the 30th.'],
+  ['🕯️', 'CANDLE', 'she has 14.'],
+  ['🎁', '', ''],
+  ['🧦', 'SOCKS', 'she has a drawer.'],
+  ['', 'OUR GAME', ''],
+];
+var X = [54, 117, 180, 243, 306];
+// prize order on the shelf: put the game in the middle-right so the claw travels
+var SLOT = [0, 1, 4, 3, 2]; // PR index at each X
+var box = document.getElementById('prizes'), EL = [];
+SLOT.forEach(function (pi, xi) {
+  var d = document.createElement('div'); d.className = 'prize' + (pi === 4 ? ' win' : '');
+  var lbl = pi === 2 ? 'GIFT CARD' : PR[pi][1];
+  d.innerHTML = '<span class="ic">' + (pi === 2 ? '💳' : PR[pi][0]) + '</span><span class="lb">' + lbl + '</span>';
+  d.style.left = X[xi] + 'px'; box.appendChild(d); EL[pi] = d;
+});
+var BASE = 214; // prize top at rest (glass coords)
+// attempts: [prize index, x]
+var ATT = [[0, X[0]], [1, X[1]], [3, X[3]], [4, X[2]]];
+var T0 = 0.5, D = 1.7;
+function clamp(v) { return Math.max(0, Math.min(1, v)); }
+function ease(k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+var TW = T0 + 3 * D + 1.5; // win overlay time
+window.render = function (t) {
+  document.getElementById('hook').innerHTML = 'the claw machine of<br>christmas gifts for ' + P;
+  var cx = 216, cy = 30, open = 1, say = '';
+  EL.forEach(function (e, i) { e.style.top = BASE + 'px'; e.style.opacity = 1; });
+  var prevX = 216;
+  for (var a = 0; a < ATT.length; a++) {
+    var st = T0 + a * D, pi = ATT[a][0], tx = ATT[a][1], last = a === 3;
+    if (t < st) break;
+    var u = t - st;
+    var mv = clamp(u / 0.4), dn = clamp((u - 0.4) / 0.35), cl = clamp((u - 0.75) / 0.12), up = clamp((u - 0.9) / 0.4);
+    cx = prevX + (tx - prevX) * ease(mv);
+    cy = 30 + 150 * dn - 150 * ease(up); open = 1 - cl;
+    var py = BASE;
+    if (cl > 0) py = BASE - 150 * ease(up);
+    if (!last) {
+      var fall = clamp((u - 1.15) / 0.25);
+      if (u > 1.15) { py = (BASE - 150 * ease(up)) + (150 * fall * fall); open = 1; }
+      if (u >= 1.1 && u < D) say = '<b>DROPPED.</b> ' + PR[pi][1].toLowerCase() + ':<br>' + PR[pi][2];
+    } else {
+      if (u > 1.3) say = '<span style="color:#ffd84d">…GOT IT.</span>';
+    }
+    EL[pi].style.top = Math.min(BASE, py) + 'px';
+    prevX = tx;
+    if (u < D) break;
+  }
+  var c = document.getElementById('claw'); c.style.left = cx + 'px';
+  document.getElementById('rope').style.height = cy + 'px';
+  var fl = document.getElementById('fl'), fr = document.getElementById('fr'), fy = cy + 16;
+  fl.style.top = fr.style.top = fy + 'px';
+  fl.style.left = (12 - 8 * open) + 'px'; fr.style.left = (36 + 8 * open) + 'px';
+  fl.style.transform = 'rotate(' + (10 + 20 * open) + 'deg)'; fr.style.transform = 'rotate(' + (-10 - 20 * open) + 'deg)';
+  var sy = document.getElementById('say'); sy.innerHTML = say; sy.style.display = say ? 'block' : 'none';
+  document.getElementById('coins').textContent = t < T0 + 3 * D ? (3 - Math.min(3, Math.floor(Math.max(0, t - T0) / D))) + (t >= T0 + 2 * D ? ' TRY LEFT' : ' TRIES LEFT') : 'LAST TRY';
+  var wk = clamp((t - TW) / 0.25), w = document.getElementById('win');
+  w.style.opacity = wk;
+  document.getElementById('wt').innerHTML = 'PRIZE: A VIDEO GAME<br>ABOUT US<small>made for ' + P + ' ♥</small>';
+};
+window.END = TW + 1.8;
+window.render(0);
+</script></body></html>

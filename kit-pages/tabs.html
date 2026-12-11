@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- "47 tabs open at 1:47am trying to find his gift" browser-tab spiral (Dec 11, spun from the "overthinking" lip-sync trend). ?v=her for her. window.render(t), window.END -->
+<style>
+@font-face{font-family:'IN';src:url(/fonts/Inter-ExtraBold.otf)}
+@font-face{font-family:'PS';src:url(/fonts/PressStart2P-Regular.ttf)}
+html,body{margin:0;width:432px;height:768px;overflow:hidden;background:#f2f2f4;font-family:-apple-system,'Inter','Helvetica Neue',Arial,sans-serif;color:#1c1c1e}
+#hook{position:absolute;left:14px;right:14px;top:104px;text-align:center;font-family:'IN',sans-serif;font-size:25px;line-height:1.18;color:#fff;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 3px 0 #000}
+#top{position:absolute;left:0;right:0;top:236px;height:150px;background:#dcdce1}
+#clock{position:absolute;left:0;right:0;top:-2px;text-align:center;font-size:13px;color:#6b6b70;font-weight:600}
+#strip{position:absolute;left:8px;right:8px;top:22px;height:38px;display:flex;gap:2px;overflow:hidden}
+.tab{flex:1 1 0;min-width:0;background:#ececf0;border-radius:9px 9px 0 0;display:flex;align-items:center;gap:5px;padding:0 6px;font-size:11px;color:#3a3a3c;white-space:nowrap;overflow:hidden;border-right:1px solid #c7c7cc}
+.tab i{flex:none;width:12px;height:12px;border-radius:3px;background:#9aa0a6}
+.tab.act{background:#fff}
+#url{position:absolute;left:12px;right:12px;top:68px;height:34px;background:#fff;border-radius:17px;display:flex;align-items:center;padding:0 14px;font-size:15px;color:#3a3a3c;white-space:nowrap;overflow:hidden}
+#url b{color:#8e8e93;font-weight:400;margin-right:6px}
+#count{position:absolute;right:16px;top:112px;font-size:13px;font-weight:700;color:#3a3a3c;border:2px solid #3a3a3c;border-radius:6px;padding:1px 6px}
+#body{position:absolute;left:0;right:0;top:386px;bottom:0;background:#fff;overflow:hidden}
+.res{margin:16px 20px 0}
+.res .s{font-size:12px;color:#5f6368}
+.res .t{font-size:19px;color:#1a0dab;margin:3px 0 4px;line-height:1.2}
+.res .d{font-size:14px;color:#4d5156;line-height:1.35}
+#thought{position:absolute;left:18px;right:18px;top:150px;text-align:center;font-size:22px;font-weight:800;line-height:1.25;color:#1c1c1e;opacity:0}
+#final{position:fixed;inset:0;opacity:0;background:#0b1430;z-index:5}
+#final img{position:absolute;left:106px;top:110px;width:220px;border:4px solid #fff;box-shadow:6px 6px 0 #000}
+#final .t{position:absolute;left:12px;right:12px;top:470px;text-align:center;font-family:'PS';color:#ffd84d;font-size:13px;line-height:1.8;text-shadow:3px 3px 0 #000}
+#final .t small{display:block;color:#fff;font-size:10px;margin-top:6px}
+</style></head><body>
+<div id="hook"></div><div id="top"><div id="clock">1:47 AM</div><div id="strip"></div><div id="url"><b>🔒</b><span id="u"></span></div><div id="count">1</div></div>
+<div id="body"><div id="page"></div><div id="thought"></div>
+  <div id="final"><img id="og"><div class="t" id="ft"></div></div></div>
+<script>
+var HER = /v=her/.test(location.search);
+var P = HER ? 'her' : 'him', NAME = HER ? 'MAYA' : 'SAM';
+document.getElementById('og').src = HER ? 'og-maya.png' : 'og-sam.png';
+var TABS = HER ? [
+  ['gifts for girlfriend who has everything', 'gift ideas · 2026'],
+  ['is jewelry too much after 1 year', 'forum'],
+  ['candle subscription box', 'shop'],
+  ['she said "nothing" what does that mean', 'forum'],
+  ['how many candles is too many candles', 'forum'],
+  ['personalised gift that will make her cry', 'gift ideas'],
+  ['perfume she wore on our first date??', 'search'],
+  ['last minute gifts that don\'t look last minute', 'blog'],
+] : [
+  ['gifts for boyfriend who has everything', 'gift ideas · 2026'],
+  ['does he need another hoodie', 'forum'],
+  ['cologne gift set men', 'shop'],
+  ['he said "nothing" what does that mean', 'forum'],
+  ['what do guys actually want for christmas', 'forum'],
+  ['personalised gift that will make him cry', 'gift ideas'],
+  ['is a gift card a red flag', 'search'],
+  ['last minute gifts that don\'t look last minute', 'blog'],
+];
+var strip = document.getElementById('strip');
+function clamp(v) { return Math.max(0, Math.min(1, v)); }
+// timeline
+var T_OPEN = 0.5, OPEN_DUR = 3.2, T_THINK = 3.9, T_CLOSE = 5.4, CLOSE_DUR = 1.3, T_LAST = 6.9;
+function nOpen(t) { if (t < T_OPEN) return 1; var k = clamp((t - T_OPEN) / OPEN_DUR); return Math.max(1, Math.round(1 + 46 * (k * k * 0.6 + k * 0.4))); }
+window.render = function (t) {
+  document.getElementById('hook').innerHTML = 'me at 1:47am with 47 tabs open<br>trying to find ' + (HER ? 'her' : 'his') + ' christmas gift';
+  var n, lastTab = false;
+  if (t < T_CLOSE) n = nOpen(t);
+  else if (t < T_CLOSE + CLOSE_DUR) n = Math.max(1, Math.round(47 * (1 - clamp((t - T_CLOSE) / CLOSE_DUR))));
+  else { n = 1; lastTab = true; }
+  // tabs
+  strip.innerHTML = '';
+  var shown = Math.min(n, 14);
+  for (var i = 0; i < shown; i++) {
+    var d = document.createElement('div'); d.className = 'tab' + (i === shown - 1 ? ' act' : '');
+    var lbl = lastTab ? 'A video game about us ♥ Heartbit' : TABS[(n - shown + i) % TABS.length][0];
+    d.innerHTML = '<i' + (lastTab ? ' style="background:#ff4d8d"' : '') + '></i>' + (shown > 8 ? '' : lbl);
+    strip.appendChild(d);
+  }
+  document.getElementById('count').textContent = n;
+  var cur = TABS[(n - 1) % TABS.length];
+  document.getElementById('u').textContent = lastTab ? 'myheartbit.app' : 'search?q=' + cur[0].replace(/ /g, '+');
+  // page body: results for current search
+  var pg = document.getElementById('page');
+  if (!lastTab) {
+    pg.innerHTML = '';
+    for (var r = 0; r < 3; r++) {
+      var it = TABS[(n - 1 + r) % TABS.length];
+      pg.innerHTML += '<div class="res"><div class="s">' + it[1] + '</div><div class="t">' + it[0].replace(/^./, function (c) { return c.toUpperCase(); }) + ' (' + (12 + ((n * 7 + r * 13) % 80)) + ' ideas)</div><div class="d">You won\'t believe #' + (3 + r) + '. Updated for 2026. Most people get this wrong…</div></div>';
+    }
+  }
+  pg.style.display = lastTab ? 'none' : 'block';
+  var th = document.getElementById('thought');
+  var tk = t >= T_THINK && t < T_CLOSE ? 1 : 0;
+  th.style.opacity = tk; th.innerHTML = '…none of these are <i>us</i>.';
+  th.style.background = '#fff'; th.style.padding = '12px 0'; th.style.border = '3px solid #1c1c1e'; th.style.borderRadius = '14px'; th.style.boxShadow = '4px 4px 0 #1c1c1e';
+  var f = document.getElementById('final'), fk = clamp((t - T_LAST) / 0.25);
+  f.style.opacity = lastTab ? fk : 0;
+  document.getElementById('ft').innerHTML = 'CLOSED 46 TABS.<br>MADE ' + (HER ? 'HER' : 'HIM') + ' A VIDEO GAME<br>ABOUT US.<small>(the link preview ' + (HER ? 'she' : 'he') + '\'ll get ♥)</small>';
+};
+window.END = T_LAST + 2.6;
+window.render(0);
+</script></body></html>
