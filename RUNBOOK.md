@@ -34,6 +34,9 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   (`kit-pages/flags.html`), "christmas_gift.exe has stopped working" retro error popups + install bar (`kit-pages/exe.html`),
   photo carousel "couples edition: who's most likely to…" (`kit-pages/likely.html`), 3D story "Night shift" (nurse on
   Christmas Eve, "look outside at 7", `story3d/src/S20261210.jsx` in the kit clone, not pushed)
+- made Dec 11: "47 tabs open at 1:47am" browser-tab spiral (`kit-pages/tabs.html`), claw machine of gifts (`kit-pages/claw.html`),
+  "christmas morning forecast" TV weather report (`kit-pages/forecast.html`), photo carousel "14 days to christmas" advent
+  calendar countdown (`kit-pages/countdown.html`; no more countdown/advent-calendar posts)
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
 the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
@@ -83,7 +86,8 @@ again as a tested variation (new hook, cover, caption or audio), logged as such.
    himself later): make a track with `node tools/addmusic.js --track <christmas|arcade|pink|boss> <seconds> a.m4a` and lay it
    with the kit: `source lib.sh; addaudio v.mp4 a.m4a`. Vary the song across videos and days; you may add NEW original
    chiptune songs to SONGS_SRC in addmusic.js, or public-domain carols (Jingle Bells, Deck the Halls, We Wish You a Merry
-   Christmas, Silent Night, O Christmas Tree). Never copyrighted music. Note the song in the log.
+   Christmas, Silent Night, O Christmas Tree, Jolly Old St Nicholas). Songs in addmusic.js now: christmas, arcade, pink, boss, deck,
+   silent, wewish, otree, jolly (added Dec 11). Never copyrighted music. Note the song in the log.
 6. Test variations (Benji, Dec 8): change one thing at a time between otherwise similar videos and log it: hook/intro,
    cover frame (`video.metadata.thumbnailOffset` ms on TikTok/Instagram), captions/post text, her vs him, game look,
    length, end card (`assets/end.png` vs `end-bio.png`), audio.
