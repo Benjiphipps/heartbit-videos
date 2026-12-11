@@ -16,19 +16,17 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   groundhog speedrun loop, Christmas-morning lock-screen notification, hidden-phone trend
 - skits: "something small", "first date", "for him", "you don't have to get me anything" / "she/he doesn't want anything"
 - "impossible to shop for" talking video, how-it-works explainer
-- 3D stories: "Who are you?" (dementia), "he's not a words guy", "no gifts this year" (new parents), "night shift" (nurse); MADE Dec 10 in Benji's own session: "The Save File" (stranded at the airport on Christmas Eve, secret level says LOOK UP, he is at the gate with a ring), `videos/2026-12-10_story-savefile.mp4`, 70.7 s, silent, not posted; second cut with sound and talking captions `videos/2026-12-10_story-savefile-sound.mp4`, 74.6 s, sound already baked in (do not add a song over it), not posted. Benji posts this one himself: leave BOTH files out of the daily slots until he says so. No airport or proposal stories; MADE Dec 10: "We need to talk" (Christmas Eve, scary text, the game's secret present says turn your phone over, a key to move in is taped to the case), `videos/2026-12-10_story-needtotalk.mp4`, 56.5 s, with sound, not posted. Benji posts this one himself too: leave it out of the daily slots until he says so; also RESERVED: "12% Battery" (power cut, phone dying)
+- 3D stories: "Who are you?" (dementia), "he's not a words guy", "no gifts this year" (new parents), "night shift" (nurse); MADE Dec 10 in Benji's own session: "The Save File" (stranded at the airport on Christmas Eve, secret level says LOOK UP, he is at the gate with a ring), `videos/2026-12-10_story-savefile.mp4`, 70.7 s, silent, not posted; second cut with sound and talking captions `videos/2026-12-10_story-savefile-sound.mp4`, 74.6 s, sound already baked in (do not add a song over it), not posted. SCHEDULED Dec 11 (see 'Benji's stories go first'). No airport or proposal stories; MADE Dec 10: "We need to talk" (Christmas Eve, scary text, the game's secret present says turn your phone over, a key to move in is taped to the case), `videos/2026-12-10_story-needtotalk.mp4`, 56.5 s, with sound, not posted. SCHEDULED (see 'Benji's stories go first'); also RESERVED: "12% Battery" (power cut, phone dying)
 - MADE Dec 10 in Benji's own session: 3D story "Count Again" (pregnancy reveal on Christmas morning: she hides a third tiny
   stocking tagged PLAYER 3; the boss asks "How many players are in this game?", "2" is WRONG, only "Count again." wins;
   the secret level says CHECK THE MANTEL), `videos/2026-12-10_story-countagain.mp4`, 59.7 s, has its OWN sound baked in
-  (original music-box lullaby + the game's sounds, made in code: do not add a track), not posted. Benji decides when it
-  posts: leave it out of the daily slots until he says so. No pregnancy / baby-reveal, third-stocking or
+  (original music-box lullaby + the game's sounds, made in code: do not add a track), not posted. SCHEDULED (see 'Benji's stories go first'). No pregnancy / baby-reveal, third-stocking or
   "the wrong quiz answer is the message" stories.
 - MADE Dec 10 in Benji's own session: 3D story "Silent Treatment" (Christmas Eve mid-fight: a door slams, the flat as a
   dollhouse under a fighting-game HUD, WHO SPEAKS FIRST LOSES; he sends her a Heartbit; the boss asks "Who was right about
   tonight's fight?" and both answers say YOU; the secret level says COME TO THE KITCHEN; burnt pancakes; DRAW / NOBODY
   LOST), `videos/2026-12-10_story-silenttreatment.mp4`, 67.7 s, no dialogue, has its OWN sound baked in (original theme +
-  game sounds, made in code: do not add a track), not posted. Benji decides when it posts: leave it out of the daily slots
-  until he says so. No fight / silent-treatment / fighting-game-HUD stories.
+  game sounds, made in code: do not add a track), not posted. SCHEDULED (see 'Benji's stories go first'). No fight / silent-treatment / fighting-game-HUD stories.
 - made Dec 9: iMessage chat ("what do you want for christmas" → link bubble, `kit-pages/chat.html`), "how long each
   gift actually lasts" bar chart (`kit-pages/lasts.html`)
 - made Dec 10: "day 5 of silence" gift-grievance flip (`kit-pages/silence.html`), gift red flag / green flag cards
@@ -40,6 +38,15 @@ Add every new concept you make to this list (same day). "Build on past winners" 
 the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
 New hook pages: write them in the kit's style (432x768 page with `window.render(t)` and `window.END`, like
 `site/notes.html`), film with pagecap.js, and save a copy in `kit-pages/` here so later runs can see what exists.
+
+## Benji's stories go first (Benji, Dec 11: "make sure those get posting priority")
+Benji's four 3D stories are scheduled in Buffer, one a day on all three platforms (TikTok 8:30pm, Instagram 7:05pm,
+Facebook 7:10pm Denver), each with its own sound baked in (never add a track): Dec 11 "The Save File"
+(`2026-12-10_story-savefile-sound.mp4`), Dec 12 "We need to talk", Dec 13 "Count Again", Dec 14 "Silent Treatment".
+On those days the story slot and the Instagram/Facebook 7pm slots are taken: do NOT make a new 3D story (step 3) on
+Dec 11-14; make the 3 short videos and the photo post as usual. From Dec 15 the daily story resumes. Any future story
+Benji adds to videos/ goes ahead of the runs' own stories in the same way. Never post the silent cut
+`2026-12-10_story-savefile.mp4` as well (same video).
 
 ## No "comment LOVE" (Benji stopped the test, Dec 9)
 ManyChat stopped delivering the DMs, so Benji ended the comment-for-link test. Every video uses the normal end card and
