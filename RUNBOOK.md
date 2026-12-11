@@ -20,7 +20,8 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
 - MADE Dec 10 in Benji's own session: 3D story "Count Again" (pregnancy reveal on Christmas morning: she hides a third tiny
   stocking tagged PLAYER 3; the boss asks "How many players are in this game?", "2" is WRONG, only "Count again." wins;
   the secret level says CHECK THE MANTEL), `videos/2026-12-10_story-countagain.mp4`, 59.7 s, has its OWN sound baked in
-  (original music-box lullaby + the game's sounds, made in code: do not add a track), not posted. SCHEDULED (see 'Benji's stories go first'). No pregnancy / baby-reveal, third-stocking or
+  (original music-box lullaby + the game's sounds, made in code: do not add a track), not posted. Dec 11: the file was REPLACED, same name, by the cut with game-style
+  text boxes and talking blips (11 short lines, Benji asked for it); same length. SCHEDULED (see 'Benji's stories go first'). No pregnancy / baby-reveal, third-stocking or
   "the wrong quiz answer is the message" stories.
 - MADE Dec 10 in Benji's own session: 3D story "Silent Treatment" (Christmas Eve mid-fight: a door slams, the flat as a
   dollhouse under a fighting-game HUD, WHO SPEAKS FIRST LOSES; he sends her a Heartbit; the boss asks "Who was right about
