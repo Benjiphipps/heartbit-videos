@@ -44,10 +44,10 @@ New hook pages: write them in the kit's style (432x768 page with `window.render(
 `site/notes.html`), film with pagecap.js, and save a copy in `kit-pages/` here so later runs can see what exists.
 
 ## Benji's stories go first (Benji, Dec 11: "make sure those get posting priority")
-Benji's four 3D stories are scheduled in Buffer, one a day on all three platforms (TikTok 8:30pm, Instagram 7:05pm,
-Facebook 7:10pm Denver), each with its own sound baked in (never add a track): Dec 11 "The Save File"
+Benji's four 3D stories are scheduled in Buffer, one a day on all three platforms (TikTok 7:15pm, Instagram 7:05pm,
+Facebook 7:10pm Denver; Benji OK'd 7:15pm on Dec 11), each with its own sound baked in (never add a track): Dec 11 "The Save File"
 (`2026-12-10_story-savefile-sound.mp4`), Dec 12 "We need to talk", Dec 13 "Count Again" (`2026-12-11_story-countagain-talk.mp4`, Benji's talking cut), Dec 14 "Silent Treatment" (`2026-12-11_story-silenttreatment-talk.mp4`, Benji's talk-box cut). If Benji updates a scheduled video again, copy it to a NEW file name and point the Buffer posts at it (Buffer may keep the old copy of a same-name file).
-On those days the story slot and the Instagram/Facebook 7pm slots are taken: do NOT make a new 3D story (step 3) on
+On those days the Instagram/Facebook 7pm slots and TikTok 7:15pm are taken, so the day's 7pm TikTok short moves to 8:30pm (the free story slot): do NOT make a new 3D story (step 3) on
 Dec 11-14; make the 3 short videos and the photo post as usual. From Dec 15 the daily story resumes. Any future story
 Benji adds to videos/ goes ahead of the runs' own stories in the same way. Never post the silent cut
 `2026-12-10_story-savefile.mp4` as well (same video).
