@@ -9,6 +9,8 @@ Read `video-kit/README.md` first and use its tools (serve.sh, captions.js, pagec
 templates in site/, story3d/). Don't build other video tools. Benji judged home-made tools lower quality (end card etc).
 Benji's own past ads (the quality bar): gift list, notification, search bar, hidden phone, tier list, receipt, how-it-works.
 
+## Dec 12 7pm (Benji asked): his new story `2026-12-12_story-1461-hearts.mp4` replaces the 7pm posts on all 3 (IG 7:00, FB 7:05, TT 7:10). The posts it replaced (IG We need to talk, FB/TT Silent Treatment) moved to Dec 15 7:00/7:05/7:10pm.
+
 ## NEW VIDEO PRODUCTION STOPPED (Benji, Dec 11 9:40pm)
 Until Benji says otherwise: no new videos, 3D stories, hook pages, photo ads or idea research. Daily runs only log results, check for errors, and from Dec 15 schedule videos Benji adds himself.
 
