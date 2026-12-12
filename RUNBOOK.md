@@ -40,22 +40,20 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
 - MADE Dec 11 in Benji's own session: SALE AD "Christmas Sale, the couch" (her face on frame 0, "I TURNED OUR STORY INTO A
   VIDEO GAME."; the real game in her hands; two price tags on the presents flip from $12 / $24 to $15 / $29 on Dec 18;
   the site's real countdown; "MAKE THEIRS BEFORE DEC 18. SAVE UP TO $5."), `videos/2026-12-11_ad-christmas-sale-couch.mp4`,
-  22.9 s, has its OWN sound baked in (made in code: do not add a track), not posted. HOLD: leave it out of the slots until
-  Benji says so. NEVER post or keep it running after Dec 17 (from Dec 18 its prices are wrong). No more flipping-price-tag
+  22.9 s, has its OWN sound baked in (made in code: do not add a track), not posted. SCHEDULED (see the alternating table). NEVER post or keep it running after Dec 17 (from Dec 18 its prices are wrong). No more flipping-price-tag
   sale ads.
 - MADE Dec 11 in Benji's own session: Christmas SALE ad "Price Up" (3D + real game and home-page footage: her face and
   HE TURNED THEIR LOVE STORY INTO A VIDEO GAME on frame 0, the real game in her hands, then the music stops and a clock
   ticks over the real sale countdown and price cards: $12 / $24 now, $15 / $29 on Dec 18, SAVE UP TO $5, the printed QR
   card under the tree), `videos/2026-12-11_ad-christmas-sale-priceup.mp4`, 23.5 s, has its OWN sound baked in (made in
-  code: do not add a track). NOT scheduled and NOT a "story that goes first": do not post or schedule it until Benji
-  says so, and NEVER on or after Dec 18 (it says the price goes up Dec 18). No more "music stops, clock ticks, price
+  code: do not add a track). SCHEDULED Dec 13 (see the alternating table), and NEVER on or after Dec 18 (it says the price goes up Dec 18). No more "music stops, clock ticks, price
   goes up" sale ads.
 - MADE Dec 11 in Benji's own session: SALE AD "From a small business" (no people: one desk at night, a lamp clicks on, the
   phone on a stand plays the real game, a game text box tagged HEARTBIT says "Hi. I'm a small business." / "I make one
   thing." ... "My prices go up on December 18."; a wall calendar with the 18 ringed in red; the real price cards $12 / $24
   going up to $15 / $29; "Thank you for shopping small."; myheartbit.app, SAVE UP TO $5 BEFORE DECEMBER 18),
   `videos/2026-12-11_ad-xmas-sale-small-business.mp4`, 21.7 s, has its OWN sound baked in (made in code: do not add a
-  track), not posted. HOLD: leave it out of the slots until Benji says so. NEVER post or keep it running after Dec 17
+  track), not posted. SCHEDULED (see the alternating table). NEVER post or keep it running after Dec 17
   (from Dec 18 its prices are wrong). No more "hi, I'm a small business" desk ads.
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
@@ -63,23 +61,31 @@ the same format again. Cross-posting the same new video to Instagram/Facebook is
 New hook pages: write them in the kit's style (432x768 page with `window.render(t)` and `window.END`, like
 `site/notes.html`), film with pagecap.js, and save a copy in `kit-pages/` here so later runs can see what exists.
 
-## Benji's stories go first (Benji, Dec 11: "make sure those get posting priority"; later: "the next few vids on all platforms should be the animations first")
-Benji's four 3D stories post BEFORE anything else on every platform, each with its own sound baked in (never add a
-track). Schedule (Denver): The Save File posted Dec 11 11:45am (all 3). "We need to talk" Dec 11 7:05pm IG / 7:10pm FB /
-7:15pm TikTok. "Silent Treatment" (`2026-12-11_story-silenttreatment-talk.mp4`) Dec 11 9:00pm IG / 9:05pm FB / 9:10pm
-TikTok. "Count Again" (`2026-12-11_story-countagain-talk.mp4`) Dec 12 10:30am IG / 10:35am FB / 10:40am TikTok.
-Dec 11 5:21pm Benji: Silent Treatment posted to Instagram only; the rest of Dec 11's posts (We need to talk on all 3, Silent Treatment on FB/TikTok) were moved to Buffer drafts, not posted: don't reschedule them unless Benji asks. So on Dec 12 schedule nothing on any platform before 10:45am (the 11am TikTok and later slots are fine). The Dec 11
-forecast TikTok moved to Dec 12 7pm (that slot is taken). From Dec 12 the daily 3D story resumes as normal.
-Any future story Benji adds to videos/ goes ahead of the runs' own posts the same way. If Benji updates a scheduled
-video, copy it to a NEW file name and point the Buffer posts at it (Buffer may keep the old copy of a same-name file).
-Never post the silent cut `2026-12-10_story-savefile.mp4` as well (same video).
+## Benji's animations and sale ads go first, alternating (Benji, Dec 11 6:29pm)
+"the next vids on all platforms alternate between a good animation and a good sale ad". Every one of these has its own
+sound baked in (never add a track). Scheduled in Buffer (Denver times; IG / FB / TikTok about 5 min apart):
+| When (Denver) | Instagram | Facebook + TikTok |
+| Dec 11 7:30pm | SALE "Before the 18th" (him) | SALE "Before the 18th" (him) |
+| Dec 12 10:30am | Count Again | Count Again |
+| Dec 12 2:00pm | SALE "the couch" | SALE "the couch" |
+| Dec 12 7:00pm | We need to talk | Silent Treatment |
+| Dec 13 10:30am | SALE "Price Up" | SALE "Price Up" |
+| Dec 13 7:00pm | SALE "From a small business" | We need to talk |
+| Dec 14 10:30am | SALE "Forget by January" | SALE "From a small business" |
+| Dec 14 7:00pm | (nothing) | SALE "Forget by January" |
+(The Save File went out Dec 11 on all 3; Silent Treatment went out on Instagram Dec 11, so Instagram has one animation fewer.)
+DAILY RUNS ON DEC 12, 13 AND 14: schedule NOTHING on any platform and don't make videos those days (only fill the log
+results); the queue above is the next posts everywhere. Normal daily posting resumes Dec 15. All sale ads must be OUT by
+Dec 17 and never posted or reposted on or after Dec 18 (their prices change). The Dec 11 forecast TikTok is in Buffer
+drafts (don't reschedule unless Benji asks). If Benji updates a scheduled video, copy it to a NEW file name and point
+the Buffer posts at it. Never post the silent cut `2026-12-10_story-savefile.mp4` as well (same video).
 
 ## More Christmas sale ads: on hold, and never on or after Dec 18 (added Dec 11)
 Made Dec 11 in Benji's own sessions, pushed here because Benji asked, NOT posted. Each has its own sound baked in
 (made in code: do not add a track). All show the sale prices ($12 / $24 until Dec 18, then $15 / $29):
 - `videos/2026-12-11_ad-xmas-sale-him.mp4`: "Before the 18th" (his face, SHE MADE HIM A VIDEO GAME ABOUT THEM; shows the countdown as it stood on Dec 11, 6d 07h: re-film before posting on a later day)
 - `videos/2026-12-11_ad-christmas-sale-forget-by-january.mp4`: "Forget by January" (presents tagged SOCKS. / A CANDLE. / MORE SOCKS., then the QR card: THE ONE THEY WON'T; two price tags on a string turn over on Dec 18)
-HOLD: leave them out of the slots until Benji says so. NEVER post them or keep them running on or after Dec 18 (their
+SCHEDULED Dec 11-14 (see the alternating table above). NEVER post them or keep them running on or after Dec 18 (their
 prices are wrong from that day). These concepts are taken: don't remake them.
 
 ## No "comment LOVE" (Benji stopped the test, Dec 9)
