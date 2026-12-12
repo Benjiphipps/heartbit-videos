@@ -74,6 +74,16 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   `videos/2026-12-11_ad-xmas-sale-the-small-one.mp4`, 20.9 s, has its OWN sound baked in (made in code: do not add a
   track), not posted. SCHEDULED Dec 12 10:30am on all 3 (Benji, Dec 11 8:05pm). NEVER post
   or keep it running after Dec 17 (from Dec 18 its prices are wrong). No more "tiny shop among giant stores" ads.
+- MADE Dec 12 in Benji's own session (he asked in chat for a Heartbit spin on a reel he saved; only its structure is
+  borrowed, the story, people, art, words and sound are new): 3D story "1,461 Hearts" (through the bathroom mirror: every
+  morning Maya draws a heart in the steam, 1,461 MORNINGS. SHE DREW A HEART ON THE MIRROR. / HE NEVER DREW ONE BACK.; DAY
+  tags and a HER / HIM heart counter; on Christmas Eve Sam sends her a link; the real game's title says A LOVE STORY, 1,461
+  DAYS, HE KNEW THE NUMBER.; his letter says he counted every one, "Tomorrow I will."; next morning HE DREW ONE BACK.;
+  SHE THOUGHT HE NEVER NOTICED. / HE COUNTED EVERY ONE.; three pixel hearts, SEND THIS TO THE ONE WHO DRAWS YOUR HEARTS.),
+  `videos/2026-12-12_story-1461-hearts.mp4`, 31.2 s, has its OWN sound baked in (made in code: do not add a track), not
+  posted. No prices or sale dates in it, but it says CHRISTMAS EVE: never after Dec 25. HOLD: NOT scheduled, and do not
+  post or schedule it (also not from Dec 15) until Benji says so. No more mirror / steam-heart stories, "a small daily
+  sign that never got answered", "he counted every one" or HER / HIM counter stories.
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
 the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
