@@ -65,7 +65,7 @@ New hook pages: write them in the kit's style (432x768 page with `window.render(
 "the next vids on all platforms alternate between a good animation and a good sale ad". Every one of these has its own
 sound baked in (never add a track). Scheduled in Buffer (Denver times; IG / FB / TikTok about 5 min apart):
 | When (Denver) | Instagram | Facebook + TikTok |
-| Dec 11 7:30pm | SALE "Before the 18th" (him) | SALE "Before the 18th" (him) |
+| Dec 11 7:30pm | (dropped: IG already had 4 posts that day; in drafts, countdown shows Dec 11 so don't reuse) | SALE "Before the 18th" (him) |
 | Dec 12 10:30am | Count Again | Count Again |
 | Dec 12 2:00pm | SALE "the couch" | SALE "the couch" |
 | Dec 12 7:00pm | We need to talk | Silent Treatment |
