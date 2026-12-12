@@ -50,6 +50,13 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   code: do not add a track). NOT scheduled and NOT a "story that goes first": do not post or schedule it until Benji
   says so, and NEVER on or after Dec 18 (it says the price goes up Dec 18). No more "music stops, clock ticks, price
   goes up" sale ads.
+- MADE Dec 11 in Benji's own session: SALE AD "From a small business" (no people: one desk at night, a lamp clicks on, the
+  phone on a stand plays the real game, a game text box tagged HEARTBIT says "Hi. I'm a small business." / "I make one
+  thing." ... "My prices go up on December 18."; a wall calendar with the 18 ringed in red; the real price cards $12 / $24
+  going up to $15 / $29; "Thank you for shopping small."; myheartbit.app, SAVE UP TO $5 BEFORE DECEMBER 18),
+  `videos/2026-12-11_ad-xmas-sale-small-business.mp4`, 21.7 s, has its OWN sound baked in (made in code: do not add a
+  track), not posted. HOLD: leave it out of the slots until Benji says so. NEVER post or keep it running after Dec 17
+  (from Dec 18 its prices are wrong). No more "hi, I'm a small business" desk ads.
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
 the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
