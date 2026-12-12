@@ -48,7 +48,7 @@ Benji's four 3D stories post BEFORE anything else on every platform, each with i
 track). Schedule (Denver): The Save File posted Dec 11 11:45am (all 3). "We need to talk" Dec 11 7:05pm IG / 7:10pm FB /
 7:15pm TikTok. "Silent Treatment" (`2026-12-11_story-silenttreatment-talk.mp4`) Dec 11 9:00pm IG / 9:05pm FB / 9:10pm
 TikTok. "Count Again" (`2026-12-11_story-countagain-talk.mp4`) Dec 12 10:30am IG / 10:35am FB / 10:40am TikTok.
-So on Dec 12 schedule nothing on any platform before 10:45am (the 11am TikTok and later slots are fine). The Dec 11
+Dec 11 5:21pm Benji: Silent Treatment posted to Instagram only; the rest of Dec 11's posts (We need to talk on all 3, Silent Treatment on FB/TikTok) were moved to Buffer drafts, not posted: don't reschedule them unless Benji asks. So on Dec 12 schedule nothing on any platform before 10:45am (the 11am TikTok and later slots are fine). The Dec 11
 forecast TikTok moved to Dec 12 7pm (that slot is taken). From Dec 12 the daily 3D story resumes as normal.
 Any future story Benji adds to videos/ goes ahead of the runs' own posts the same way. If Benji updates a scheduled
 video, copy it to a NEW file name and point the Buffer posts at it (Buffer may keep the old copy of a same-name file).
