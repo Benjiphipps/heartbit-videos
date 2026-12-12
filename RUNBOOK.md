@@ -51,6 +51,14 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   card under the tree), `videos/2026-12-11_ad-christmas-sale-priceup.mp4`, 23.5 s, has its OWN sound baked in (made in
   code: do not add a track). SCHEDULED Dec 13 (see the alternating table), and NEVER on or after Dec 18 (it says the price goes up Dec 18). No more "music stops, clock ticks, price
   goes up" sale ads.
+- MADE Dec 11 in Benji's own session (he asked for it in chat): SHARE ad "The Hint" (3D + real game footage: Maya looks
+  down the lens on frame 0, SEND THIS TO YOUR PERSON. / "Say nothing." while Sam sips cocoa next to her; then it talks to
+  whoever receives it: IF SOMEONE SENT YOU THIS... / "Is this a hint?" / IT'S A HINT. / THEY WANT THIS:, the real game,
+  THEN YOU GET THIS LOOK., the printed card under the tree, SO GO MAKE THEIRS. BEFORE CHRISTMAS, end card THAT WAS YOUR
+  HINT. / myheartbit.app), `videos/2026-12-11_ad-the-hint.mp4`, 18.8 s, has its OWN sound baked in (made in code: do not
+  add a track). No prices or dates in it (not a sale ad, fine after Dec 18), but it says "before Christmas": never on or
+  after Dec 25. HOLD: NOT scheduled, and do not post or schedule it (also not from Dec 15) until Benji says so. No more
+  "send this to your person / it's a hint" ads.
 - MADE Dec 11 in Benji's own session: SALE AD "From a small business" (no people: one desk at night, a lamp clicks on, the
   phone on a stand plays the real game, a game text box tagged HEARTBIT says "Hi. I'm a small business." / "I make one
   thing." ... "My prices go up on December 18."; a wall calendar with the 18 ringed in red; the real price cards $12 / $24
