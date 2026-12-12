@@ -37,6 +37,12 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
 - made Dec 11: "47 tabs open at 1:47am" browser-tab spiral (`kit-pages/tabs.html`), claw machine of gifts (`kit-pages/claw.html`),
   "christmas morning forecast" TV weather report (`kit-pages/forecast.html`), photo carousel "14 days to christmas" advent
   calendar countdown (`kit-pages/countdown.html`; no more countdown/advent-calendar posts)
+- MADE Dec 11 in Benji's own session: SALE AD "Christmas Sale, the couch" (her face on frame 0, "I TURNED OUR STORY INTO A
+  VIDEO GAME."; the real game in her hands; two price tags on the presents flip from $12 / $24 to $15 / $29 on Dec 18;
+  the site's real countdown; "MAKE THEIRS BEFORE DEC 18. SAVE UP TO $5."), `videos/2026-12-11_ad-christmas-sale-couch.mp4`,
+  22.9 s, has its OWN sound baked in (made in code: do not add a track), not posted. HOLD: leave it out of the slots until
+  Benji says so. NEVER post or keep it running after Dec 17 (from Dec 18 its prices are wrong). No more flipping-price-tag
+  sale ads.
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
 the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
