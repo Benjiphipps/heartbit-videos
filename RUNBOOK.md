@@ -55,6 +55,14 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   `videos/2026-12-11_ad-xmas-sale-small-business.mp4`, 21.7 s, has its OWN sound baked in (made in code: do not add a
   track), not posted. SCHEDULED (see the alternating table). NEVER post or keep it running after Dec 17
   (from Dec 18 its prices are wrong). No more "hi, I'm a small business" desk ads.
+- MADE Dec 11 in Benji's own session: SALE AD "The small one" (about the business, not the gift: a skyline of huge
+  made-up stores with signs MEGA / BIG / SALE, one tiny lit shop between them and a gold arrow, THIS IS A SMALL BUSINESS.;
+  the camera falls through its window to one desk: NO HEAD OFFICE. / NO WAREHOUSE. / JUST THIS DESK. / I MAKE ONE THING /
+  I STARTED THIS NOVEMBER. THIS IS MY FIRST CHRISTMAS. / the real price cards, $12 OR $24 UNTIL DEC 18, THEN $15 AND $29;
+  back out to the skyline, EVERY ORDER IS A BIG DEAL HERE.; SHOP SMALL, myheartbit.app, SAVE UP TO $5 BEFORE DECEMBER 18),
+  `videos/2026-12-11_ad-xmas-sale-the-small-one.mp4`, 20.9 s, has its OWN sound baked in (made in code: do not add a
+  track), not posted. HOLD: it is NOT in the alternating table; do not schedule or post it until Benji says so. NEVER post
+  or keep it running after Dec 17 (from Dec 18 its prices are wrong). No more "tiny shop among giant stores" ads.
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
 the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
