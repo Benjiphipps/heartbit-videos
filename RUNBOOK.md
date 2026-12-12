@@ -9,6 +9,9 @@ Read `video-kit/README.md` first and use its tools (serve.sh, captions.js, pagec
 templates in site/, story3d/). Don't build other video tools. Benji judged home-made tools lower quality (end card etc).
 Benji's own past ads (the quality bar): gift list, notification, search bar, hidden phone, tier list, receipt, how-it-works.
 
+## NEW VIDEO PRODUCTION STOPPED (Benji, Dec 11 9:40pm)
+Until Benji says otherwise: no new videos, 3D stories, hook pages, photo ads or idea research. Daily runs only log results, check for errors, and from Dec 15 schedule videos Benji adds himself.
+
 ## NEVER repost an idea Benji has already posted (Benji, Dec 9: "ur reposting the same ideas ive already posted")
 Every short video, photo post and story must be a NEW concept. These are taken; don't make another version of them:
 - gift list / crossed-out notes list ("make them a video game about us"), incl. as a photo carousel
