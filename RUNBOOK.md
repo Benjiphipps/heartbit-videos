@@ -43,6 +43,13 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   22.9 s, has its OWN sound baked in (made in code: do not add a track), not posted. HOLD: leave it out of the slots until
   Benji says so. NEVER post or keep it running after Dec 17 (from Dec 18 its prices are wrong). No more flipping-price-tag
   sale ads.
+- MADE Dec 11 in Benji's own session: Christmas SALE ad "Price Up" (3D + real game and home-page footage: her face and
+  HE TURNED THEIR LOVE STORY INTO A VIDEO GAME on frame 0, the real game in her hands, then the music stops and a clock
+  ticks over the real sale countdown and price cards: $12 / $24 now, $15 / $29 on Dec 18, SAVE UP TO $5, the printed QR
+  card under the tree), `videos/2026-12-11_ad-christmas-sale-priceup.mp4`, 23.5 s, has its OWN sound baked in (made in
+  code: do not add a track). NOT scheduled and NOT a "story that goes first": do not post or schedule it until Benji
+  says so, and NEVER on or after Dec 18 (it says the price goes up Dec 18). No more "music stops, clock ticks, price
+  goes up" sale ads.
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
 the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
