@@ -61,7 +61,7 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   I STARTED THIS NOVEMBER. THIS IS MY FIRST CHRISTMAS. / the real price cards, $12 OR $24 UNTIL DEC 18, THEN $15 AND $29;
   back out to the skyline, EVERY ORDER IS A BIG DEAL HERE.; SHOP SMALL, myheartbit.app, SAVE UP TO $5 BEFORE DECEMBER 18),
   `videos/2026-12-11_ad-xmas-sale-the-small-one.mp4`, 20.9 s, has its OWN sound baked in (made in code: do not add a
-  track), not posted. HOLD: it is NOT in the alternating table; do not schedule or post it until Benji says so. NEVER post
+  track), not posted. SCHEDULED Dec 12 10:30am on all 3 (Benji, Dec 11 8:05pm). NEVER post
   or keep it running after Dec 17 (from Dec 18 its prices are wrong). No more "tiny shop among giant stores" ads.
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
@@ -74,8 +74,9 @@ New hook pages: write them in the kit's style (432x768 page with `window.render(
 sound baked in (never add a track). Scheduled in Buffer (Denver times; IG / FB / TikTok about 5 min apart):
 | When (Denver) | Instagram | Facebook + TikTok |
 | Dec 11 7:30pm | (dropped: IG already had 4 posts that day; in drafts, countdown shows Dec 11 so don't reuse) | SALE "Before the 18th" (him) |
-| Dec 12 10:30am | Count Again | Count Again |
-| Dec 12 2:00pm | SALE "the couch" | SALE "the couch" |
+| Dec 12 10:30am | SALE "The small one" (Benji asked: next post everywhere) | SALE "The small one" |
+| Dec 12 12:30pm | Count Again | Count Again |
+| Dec 12 4:00pm | SALE "the couch" | SALE "the couch" |
 | Dec 12 7:00pm | We need to talk | Silent Treatment |
 | Dec 13 10:30am | SALE "Price Up" | SALE "Price Up" |
 | Dec 13 7:00pm | SALE "From a small business" | We need to talk |
