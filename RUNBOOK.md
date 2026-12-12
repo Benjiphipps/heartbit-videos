@@ -74,7 +74,7 @@ New hook pages: write them in the kit's style (432x768 page with `window.render(
 sound baked in (never add a track). Scheduled in Buffer (Denver times; IG / FB / TikTok about 5 min apart):
 | When (Denver) | Instagram | Facebook + TikTok |
 | Dec 11 7:30pm | (dropped: IG already had 4 posts that day; in drafts, countdown shows Dec 11 so don't reuse) | SALE "Before the 18th" (him) |
-| Dec 12 10:30am | SALE "The small one" (Benji asked: next post everywhere) | SALE "The small one" |
+| Dec 12 10:30am | (posted Dec 11 9:00pm instead, Benji testing) | SALE "The small one" |
 | Dec 12 12:30pm | Count Again | Count Again |
 | Dec 12 4:00pm | SALE "the couch" | SALE "the couch" |
 | Dec 12 7:00pm | We need to talk | Silent Treatment |
