@@ -74,6 +74,14 @@ Any future story Benji adds to videos/ goes ahead of the runs' own posts the sam
 video, copy it to a NEW file name and point the Buffer posts at it (Buffer may keep the old copy of a same-name file).
 Never post the silent cut `2026-12-10_story-savefile.mp4` as well (same video).
 
+## More Christmas sale ads: on hold, and never on or after Dec 18 (added Dec 11)
+Made Dec 11 in Benji's own sessions, pushed here because Benji asked, NOT posted. Each has its own sound baked in
+(made in code: do not add a track). All show the sale prices ($12 / $24 until Dec 18, then $15 / $29):
+- `videos/2026-12-11_ad-xmas-sale-him.mp4`: "Before the 18th" (his face, SHE MADE HIM A VIDEO GAME ABOUT THEM; shows the countdown as it stood on Dec 11, 6d 07h: re-film before posting on a later day)
+- `videos/2026-12-11_ad-christmas-sale-forget-by-january.mp4`: "Forget by January" (presents tagged SOCKS. / A CANDLE. / MORE SOCKS., then the QR card: THE ONE THEY WON'T; two price tags on a string turn over on Dec 18)
+HOLD: leave them out of the slots until Benji says so. NEVER post them or keep them running on or after Dec 18 (their
+prices are wrong from that day). These concepts are taken: don't remake them.
+
 ## No "comment LOVE" (Benji stopped the test, Dec 9)
 ManyChat stopped delivering the DMs, so Benji ended the comment-for-link test. Every video uses the normal end card and
 every caption the normal link ("link in bio" on Instagram/Facebook, myheartbit.app on TikTok). Don't touch ManyChat.
