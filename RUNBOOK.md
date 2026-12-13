@@ -98,6 +98,19 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   posted. No prices or sale dates in it, but it says CHRISTMAS EVE: never after Dec 25. HOLD: NOT scheduled, and do not
   post or schedule it (also not from Dec 15) until Benji says so. No more "he always gives her the last bite / I'm full"
   stories, food slid across a table, or "the one night the habit breaks, then the game explains it" stories.
+- MADE Dec 12 in Benji's own session (he asked in chat for a third spin on the same saved reel; only its structure is
+  borrowed, the story, people, art, words and sound are new): 3D story "The Dry Side" (a street in four kinds of
+  weather: HE'S HAD ONE WET SHOULDER FOR 8 YEARS., Theo holds a one-person umbrella over June and takes the rain himself,
+  THE UMBRELLA WAS ALWAYS HERS., 2018 the first date, 2021 the bus stop, 2024 the walk home in snow, she never notices;
+  on Christmas Eve, a downpour outside the cinema, TONIGHT HE "FORGOT" IT.; HE HANDED HER THIS INSTEAD., his phone; the
+  real game's title says A LOVE STORY, 2,922 DAYS, "I didn't forget the umbrella. Press start.", HE MADE HER A GAME.;
+  level 1 "It was a one-person umbrella. I gave you the whole thing."; loot coupon THE DRY SIDE, EVERY LEVEL IS A MEMORY
+  OF THEM.; he opens a big red umbrella with fairy lights, HE GOT A BIGGER ONE.; SHE NEVER GOT WET. / HE MADE SURE.; a
+  pixel umbrella, SEND THIS TO THE ONE WHO HOLDS YOUR UMBRELLA.), `videos/2026-12-12_story-dry-side.mp4`, 29.7 s, has
+  its OWN sound baked in (made in code: do not add a track), not posted. No prices or sale dates in it, but it says
+  CHRISTMAS EVE: never after Dec 25. HOLD: NOT scheduled, and do not post or schedule it (also not from Dec 15) until
+  Benji says so. No more umbrella / wet-shoulder stories, "he took the rain so she stayed dry", "she never noticed what
+  he did for her for years" or "he got a bigger one" stories.
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
 the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
