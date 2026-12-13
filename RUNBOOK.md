@@ -86,6 +86,18 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   posted. No prices or sale dates in it, but it says CHRISTMAS EVE: never after Dec 25. HOLD: NOT scheduled, and do not
   post or schedule it (also not from Dec 15) until Benji says so. No more mirror / steam-heart stories, "a small daily
   sign that never got answered", "he counted every one" or HER / HIM counter stories.
+- MADE Dec 12 in Benji's own session (he asked in chat for another spin on the same saved reel; only its structure is
+  borrowed, the story, people, art, words and sound are new): 3D story "The Last Bite" (one table in four years: FOR 11
+  YEARS HE GAVE HER THE LAST BITE., Eli slides Nora the last slice, the last fry, the last piece of cake and says
+  "I'M FULL." in a game text box, EVERY SINGLE TIME.; on Christmas Eve he eats the last cookie, TONIGHT HE ATE IT.; THEN
+  HE SLID THIS OVER., his phone; the real game's title says A LOVE STORY, 4,018 DAYS, "Yes, I ate the last cookie. Press
+  start.", HE MADE HER A GAME.; level 1 "I said I was full. I was not full."; loot coupon THE LAST BITE, ONLY THE TWO OF
+  THEM GET THE JOKE.; he slides her the cookie he saved, HE SAVED HER ONE.; 11 YEARS OF "I'M FULL." / HE NEVER WAS.; a
+  pixel heart with a bite out of it, SEND THIS TO THE ONE WHO GETS YOUR LAST BITE.),
+  `videos/2026-12-12_story-last-bite.mp4`, 29.7 s, has its OWN sound baked in (made in code: do not add a track), not
+  posted. No prices or sale dates in it, but it says CHRISTMAS EVE: never after Dec 25. HOLD: NOT scheduled, and do not
+  post or schedule it (also not from Dec 15) until Benji says so. No more "he always gives her the last bite / I'm full"
+  stories, food slid across a table, or "the one night the habit breaks, then the game explains it" stories.
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
 the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
