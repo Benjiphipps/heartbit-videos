@@ -11,7 +11,7 @@ Benji's own past ads (the quality bar): gift list, notification, search bar, hid
 
 ## Dec 12 7pm (Benji asked): his new story `2026-12-12_story-1461-hearts.mp4` replaces the 7pm posts on all 3 (IG 7:00, FB 7:05, TT 7:10). The posts it replaced (IG We need to talk, FB/TT Silent Treatment) moved to Dec 15 7:00/7:05/7:10pm.
 
-## Dec 16 (Benji asked): HOLD lifted on Dry Side, Last Bite and The Hint. Scheduled on all 3 (Denver): Dry Side Dec 16 7:00/7:05/7:10pm, Last Bite Dec 17 12:00/12:05/12:10pm, The Hint Dec 17 7:00/7:05/7:10pm. All of Benji's animations are now posted or scheduled everywhere.
+## Dec 16 (Benji asked): HOLD lifted on Dry Side, Last Bite and The Hint. Benji said nothing had posted today, so (Denver): Dry Side posted now Dec 16 1:24pm on all 3, Last Bite Dec 16 7:00/7:05/7:10pm, The Hint Dec 17 12:00/12:05/12:10pm. All of Benji's animations are now posted or scheduled everywhere.
 
 ## NEW VIDEO PRODUCTION STOPPED (Benji, Dec 11 9:40pm)
 Until Benji says otherwise: no new videos, 3D stories, hook pages, photo ads or idea research. Daily runs only log results, check for errors, and from Dec 15 schedule videos Benji adds himself.
