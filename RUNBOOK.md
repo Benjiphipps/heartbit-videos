@@ -85,7 +85,7 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   `videos/2026-12-12_story-1461-hearts.mp4`, 31.2 s, has its OWN sound baked in (made in code: do not add a track), not
   posted. No prices or sale dates in it, but it says CHRISTMAS EVE: never after Dec 25. HOLD: NOT scheduled, and do not
   post or schedule it (also not from Dec 15) until Benji says so. No more mirror / steam-heart stories, "a small daily
-  sign that never got answered", "he counted every one" or HER / HIM counter stories.
+  sign that never got answered" or "he counted every one" stories.
 - MADE Dec 12 in Benji's own session (he asked in chat for another spin on the same saved reel; only its structure is
   borrowed, the story, people, art, words and sound are new): 3D story "The Last Bite" (one table in four years: FOR 11
   YEARS HE GAVE HER THE LAST BITE., Eli slides Nora the last slice, the last fry, the last piece of cake and says
