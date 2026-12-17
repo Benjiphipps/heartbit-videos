@@ -113,6 +113,19 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   CHRISTMAS EVE: never after Dec 25. HOLD: NOT scheduled, and do not post or schedule it (also not from Dec 15) until
   Benji says so. No more umbrella / wet-shoulder stories, "he took the rain so she stayed dry", "she never noticed what
   he did for her for years" or "he got a bigger one" stories.
+- MADE Dec 16 in Benji's own session (he sent a reel, florilla.app "move your thumb to the beat to make a bouquet", and
+  asked for a Heartbit one; only the format is borrowed, everything on screen is ours): builder ad "Thumb to the Beat"
+  (the REAL builder at myheartbit.app/make and the game it builds, filmed frame by frame with every tap on a beat. In
+  the 8-click count-in one big thumb pivots from the bottom right corner, back and forth, MOVE YOUR THUMB TO THE BEAT
+  TO BUILD THEM A VIDEO GAME; then the thumb is gone and something happens on every beat: MAKE THE TWO OF YOU, PICK A
+  LOOK, ADD YOUR MEMORIES, WRITE THE BOSS FIGHT, SEND IT, THEY PLAY YOUR MEMORIES, THEY UNLOCK THE EXTRAS, THEY BEAT
+  THE BOSS, THEY WIN THE LOOT, THEY GET THE ENDING; end card NOW BUILD THEIRS FOR REAL.),
+  `videos/2026-12-16_ad-thumb-to-the-beat.mp4`, 25.3 s. Its sound is an ORIGINAL beat made in code at the reel's tempo
+  (146.9 bpm, 8 clicks, music in at 3.27 s): it is not the reel's track. If Benji wants the reel's own sound he adds it
+  himself inside Instagram ("Use audio") when posting by hand; never bake that track into a file here. No prices or
+  sale dates, but the game runs in the Christmas look and ends on MERRY CHRISTMAS: never after Dec 25. HOLD: NOT
+  scheduled, and do not post or schedule it until Benji says so. No more "move your thumb to the beat" / swipe-along
+  builder ads.
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
 the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
