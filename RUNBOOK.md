@@ -26,6 +26,8 @@ Dec 16 7:56pm Denver (Benji: "Yes, post it"): the reel-audio cut posted NOW on a
 FB 6b234f73df101201b0cac4ea, TikTok 6b234f7df2e4ce8c6e5699ac), same caption. Thumb to the Beat is now up twice per
 platform (code beat at 7pm, reel audio at ~8pm) because Benji asked; only he can delete the 7pm ones, in each app.
 
+## Dec 16 9pm (Benji asked): order is now (Denver) Infinite Luck Dec 17 12pm, Last Bite Dec 17 7pm, The Hint Dec 18 12pm, each on all 3.
+
 ## NEW VIDEO PRODUCTION STOPPED (Benji, Dec 11 9:40pm)
 Until Benji says otherwise: no new videos, 3D stories, hook pages, photo ads or idea research. Daily runs only log results, check for errors, and from Dec 15 schedule videos Benji adds himself.
 
@@ -132,7 +134,7 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   WINS counter, HER health bar, +1 / -1, end cards WINS 100,000 / LOSSES 1; Heartbit is NOT in it, it is for traffic
   to the account), `videos/2026-12-16_story-infinite-luck-sound.mp4`, 130.0 s, has the creator's sound baked in: Benji
   said on Dec 16 that ashesretold gave him permission to use it. Credit ashesretold in the caption. Organic posts only,
-  never boosted. Not posted. HOLD: NOT scheduled, and do not post or schedule it until Benji says so.
+  never boosted. SCHEDULED Dec 16 9pm (Benji asked): Dec 17 12:00/12:05/12:10pm Denver on all 3 (Facebook as a normal video post, not a reel: 130 s is over the reel limit).
 - MADE Dec 16 in Benji's own session (he sent a reel, florilla.app "move your thumb to the beat to make a bouquet", and
   asked for a Heartbit one; only the format is borrowed, everything on screen is ours): builder ad "Thumb to the Beat"
   (the REAL builder at myheartbit.app/make and the game it builds, filmed frame by frame with every tap on a beat. In
