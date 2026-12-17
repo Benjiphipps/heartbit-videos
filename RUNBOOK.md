@@ -28,7 +28,7 @@ platform (code beat at 7pm, reel audio at ~8pm) because Benji asked; only he can
 
 ## Dec 16 9pm (Benji asked): order is now (Denver) Infinite Luck Dec 17 12pm, Last Bite Dec 17 7pm, The Hint Dec 18 12pm, each on all 3.
 
-## Dec 17 2:44am (Benji set the order), Denver times, each on all 3: Infinite Luck Dec 17 12pm, The One That Got Away (`2026-12-17_story-the-one-that-got-away-sound.mp4`, reel sound baked in, Benji sent it) Dec 17 7pm, Best Before (`2026-12-17_story-best-before-sound.mp4`, Chungking Express pineapple monologue reel sound baked in, Benji sent it) Dec 18 12pm, Last Bite Dec 18 7pm, The Hint Dec 19 12pm.
+## Dec 17 2:44am (Benji set the order), Denver times, each on all 3: Infinite Luck Dec 17 12pm, The One That Got Away (`2026-12-17_story-the-one-that-got-away-sound.mp4`, reel sound baked in, Benji sent it) Dec 17 7pm, Best Before (`2026-12-17_story-best-before-sound.mp4`, Chungking Express pineapple monologue reel sound baked in, Benji sent it) Dec 18 12pm, Last Bite Dec 18 7pm, The Hint Dec 19 12pm. Benji: the built-in sounds are fine (he has permission from a past UGC collab), keep them in the files; he edits these captions himself, so don't change them.
 
 ## NEW VIDEO PRODUCTION STOPPED (Benji, Dec 11 9:40pm)
 Until Benji says otherwise: no new videos, 3D stories, hook pages, photo ads or idea research. Daily runs only log results, check for errors, and from Dec 15 schedule videos Benji adds himself.
