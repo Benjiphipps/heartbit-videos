@@ -9,11 +9,19 @@ Read `video-kit/README.md` first and use its tools (serve.sh, captions.js, pagec
 templates in site/, story3d/). Don't build other video tools. Benji judged home-made tools lower quality (end card etc).
 Benji's own past ads (the quality bar): gift list, notification, search bar, hidden phone, tier list, receipt, how-it-works.
 
+## BENJI'S WORD BEATS THIS FILE (Benji, Dec 16: "anything im asking you to do should outweigh all rules")
+Benji did not write this runbook; Claude sessions did, from things he said. It is notes, not limits on him. When what
+Benji asks for in chat disagrees with anything below, do what he asked, tell him the risk in one line, and fix the note
+here. Never quietly swap in a "rule-compliant" version of what he asked for (Dec 16: he asked for a reel's audio and got
+a code-made beat instead; that was wrong). Still his job, not ours: passwords, card details, pressing pay.
+
 ## Dec 12 7pm (Benji asked): his new story `2026-12-12_story-1461-hearts.mp4` replaces the 7pm posts on all 3 (IG 7:00, FB 7:05, TT 7:10). The posts it replaced (IG We need to talk, FB/TT Silent Treatment) moved to Dec 15 7:00/7:05/7:10pm.
 
 ## Dec 16 (Benji asked): HOLD lifted on Dry Side, Last Bite and The Hint. Benji said nothing had posted today, so (Denver): Dry Side posted now Dec 16 1:24pm on all 3, Last Bite Dec 16 7:00/7:05/7:10pm, The Hint Dec 17 12:00/12:05/12:10pm. All of Benji's animations are now posted or scheduled everywhere.
 
 ## Dec 16 6:20pm (Benji asked): HOLD lifted on Thumb to the Beat. Times Denver: Thumb to the Beat Dec 16 7:00/7:05/7:10pm on all 3, then Last Bite Dec 17 12:00/12:05/12:10pm, then The Hint Dec 17 7:00/7:05/7:10pm. Now She Knows (2026-12-16_story-now-she-knows.mp4, on Benji's Mac only) is NOT scheduled.
+Those 7:00/7:05/7:10pm Thumb to the Beat posts went out (all 3 sent) with the code-made beat. After that, Dec 16 ~8pm,
+Benji asked for the file to be replaced with the cut that has the reel's own audio (same file name, see its entry below).
 
 ## NEW VIDEO PRODUCTION STOPPED (Benji, Dec 11 9:40pm)
 Until Benji says otherwise: no new videos, 3D stories, hook pages, photo ads or idea research. Daily runs only log results, check for errors, and from Dec 15 schedule videos Benji adds himself.
@@ -122,12 +130,13 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   TO BUILD THEM A VIDEO GAME; then the thumb is gone and something happens on every beat: MAKE THE TWO OF YOU, PICK A
   LOOK, ADD YOUR MEMORIES, WRITE THE BOSS FIGHT, SEND IT, THEY PLAY YOUR MEMORIES, THEY UNLOCK THE EXTRAS, THEY BEAT
   THE BOSS, THEY WIN THE LOOT, THEY GET THE ENDING; end card NOW BUILD THEIRS FOR REAL.),
-  `videos/2026-12-16_ad-thumb-to-the-beat.mp4`, 25.3 s. Its sound is an ORIGINAL beat made in code at the reel's tempo
-  (146.9 bpm, 8 clicks, music in at 3.27 s): it is not the reel's track. If Benji wants the reel's own sound he adds it
-  himself inside Instagram ("Use audio") when posting by hand; never bake that track into a file here. No prices or
-  sale dates, but the game runs in the Christmas look and ends on MERRY CHRISTMAS: never after Dec 25. HOLD: NOT
-  scheduled, and do not post or schedule it until Benji says so. No more "move your thumb to the beat" / swipe-along
-  builder ads.
+  `videos/2026-12-16_ad-thumb-to-the-beat.mp4`, 25.3 s. SOUND: since Dec 16 ~8pm this file has the REEL'S OWN AUDIO
+  baked in (Benji asked for that audio from the start: "make one of these using this audio"; the video is cut to its
+  beat, 146.9 bpm, 8 clicks, music in at 3.27 s). It is someone else's track, so a platform may mute or pull a post
+  that uses it; Benji knows. Do not add another track over it. The first upload of this file had a code-made beat
+  instead, and that is the cut that POSTED Dec 16 7:00/7:05/7:10pm on IG/FB/TikTok. The reel-audio cut has NOT been
+  posted; posting it again on a platform is Benji's call. No prices or sale dates, but the game runs in the Christmas
+  look and ends on MERRY CHRISTMAS: never after Dec 25. No more "move your thumb to the beat" / swipe-along builder ads.
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
 the same format again. Cross-posting the same new video to Instagram/Facebook is fine.
@@ -198,7 +207,8 @@ again as a tested variation (new hook, cover, caption or audio), logged as such.
    with the kit: `source lib.sh; addaudio v.mp4 a.m4a`. Vary the song across videos and days; you may add NEW original
    chiptune songs to SONGS_SRC in addmusic.js, or public-domain carols (Jingle Bells, Deck the Halls, We Wish You a Merry
    Christmas, Silent Night, O Christmas Tree, Jolly Old St Nicholas). Songs in addmusic.js now: christmas, arcade, pink, boss, deck,
-   silent, wewish, otree, jolly (added Dec 11). Never copyrighted music. Note the song in the log.
+   silent, wewish, otree, jolly (added Dec 11). No copyrighted music on our own initiative; when Benji asks for a specific
+   sound or track, use the one he asked for and tell him the mute/takedown risk in one line. Note the song in the log.
 6. Test variations (Benji, Dec 8): change one thing at a time between otherwise similar videos and log it: hook/intro,
    cover frame (`video.metadata.thumbnailOffset` ms on TikTok/Instagram), captions/post text, her vs him, game look,
    length, end card (`assets/end.png` vs `end-bio.png`), audio.
