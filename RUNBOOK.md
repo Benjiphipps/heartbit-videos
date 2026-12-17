@@ -22,6 +22,9 @@ a code-made beat instead; that was wrong). Still his job, not ours: passwords, c
 ## Dec 16 6:20pm (Benji asked): HOLD lifted on Thumb to the Beat. Times Denver: Thumb to the Beat Dec 16 7:00/7:05/7:10pm on all 3, then Last Bite Dec 17 12:00/12:05/12:10pm, then The Hint Dec 17 7:00/7:05/7:10pm. Now She Knows (2026-12-16_story-now-she-knows.mp4, on Benji's Mac only) is NOT scheduled.
 Those 7:00/7:05/7:10pm Thumb to the Beat posts went out (all 3 sent) with the code-made beat. After that, Dec 16 ~8pm,
 Benji asked for the file to be replaced with the cut that has the reel's own audio (same file name, see its entry below).
+Dec 16 7:56pm Denver (Benji: "Yes, post it"): the reel-audio cut posted NOW on all 3 (IG 6b234f5fdf101201b0cac11c,
+FB 6b234f73df101201b0cac4ea, TikTok 6b234f7df2e4ce8c6e5699ac), same caption. Thumb to the Beat is now up twice per
+platform (code beat at 7pm, reel audio at ~8pm) because Benji asked; only he can delete the 7pm ones, in each app.
 
 ## NEW VIDEO PRODUCTION STOPPED (Benji, Dec 11 9:40pm)
 Until Benji says otherwise: no new videos, 3D stories, hook pages, photo ads or idea research. Daily runs only log results, check for errors, and from Dec 15 schedule videos Benji adds himself.
@@ -134,8 +137,8 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   baked in (Benji asked for that audio from the start: "make one of these using this audio"; the video is cut to its
   beat, 146.9 bpm, 8 clicks, music in at 3.27 s). It is someone else's track, so a platform may mute or pull a post
   that uses it; Benji knows. Do not add another track over it. The first upload of this file had a code-made beat
-  instead, and that is the cut that POSTED Dec 16 7:00/7:05/7:10pm on IG/FB/TikTok. The reel-audio cut has NOT been
-  posted; posting it again on a platform is Benji's call. No prices or sale dates, but the game runs in the Christmas
+  instead, and that is the cut that POSTED Dec 16 7:00/7:05/7:10pm on IG/FB/TikTok. The reel-audio cut POSTED Dec 16
+  ~7:56pm on IG/FB/TikTok (Benji said yes in chat). Do not post either cut again. No prices or sale dates, but the game runs in the Christmas
   look and ends on MERRY CHRISTMAS: never after Dec 25. No more "move your thumb to the beat" / swipe-along builder ads.
 Add every new concept you make to this list (same day). "Build on past winners" means reusing WHY a winner worked
 (relatable setup → turn → the game as the payoff, a strong first second, a funny line) inside a NEW concept, never
