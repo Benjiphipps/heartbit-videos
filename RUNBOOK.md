@@ -13,6 +13,8 @@ Benji's own past ads (the quality bar): gift list, notification, search bar, hid
 
 ## Dec 16 (Benji asked): HOLD lifted on Dry Side, Last Bite and The Hint. Benji said nothing had posted today, so (Denver): Dry Side posted now Dec 16 1:24pm on all 3, Last Bite Dec 16 7:00/7:05/7:10pm, The Hint Dec 17 12:00/12:05/12:10pm. All of Benji's animations are now posted or scheduled everywhere.
 
+## Dec 16 6:20pm (Benji asked): HOLD lifted on Thumb to the Beat. Times Denver: Thumb to the Beat Dec 16 7:00/7:05/7:10pm on all 3, then Last Bite Dec 17 12:00/12:05/12:10pm, then The Hint Dec 17 7:00/7:05/7:10pm. Now She Knows (2026-12-16_story-now-she-knows.mp4, on Benji's Mac only) is NOT scheduled.
+
 ## NEW VIDEO PRODUCTION STOPPED (Benji, Dec 11 9:40pm)
 Until Benji says otherwise: no new videos, 3D stories, hook pages, photo ads or idea research. Daily runs only log results, check for errors, and from Dec 15 schedule videos Benji adds himself.
 
