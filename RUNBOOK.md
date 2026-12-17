@@ -126,6 +126,13 @@ Every short video, photo post and story must be a NEW concept. These are taken; 
   CHRISTMAS EVE: never after Dec 25. HOLD: NOT scheduled, and do not post or schedule it (also not from Dec 15) until
   Benji says so. No more umbrella / wet-shoulder stories, "he took the rain so she stayed dry", "she never noticed what
   he did for her for years" or "he got a bigger one" stories.
+- MADE Dec 16 in Benji's own session: story film "Infinite Luck" (a voxel film cut phrase by phrase to the whole of
+  another creator's reel sound: Instagram, ashesretold, "What if you had infinite luck..."; 59 shots; a man who never
+  loses works out that every win costs the person nearest him and leaves his sick wife so she gets better; our own HUD:
+  WINS counter, HER health bar, +1 / -1, end cards WINS 100,000 / LOSSES 1; Heartbit is NOT in it, it is for traffic
+  to the account), `videos/2026-12-16_story-infinite-luck-sound.mp4`, 130.0 s, has the creator's sound baked in: Benji
+  said on Dec 16 that ashesretold gave him permission to use it. Credit ashesretold in the caption. Organic posts only,
+  never boosted. Not posted. HOLD: NOT scheduled, and do not post or schedule it until Benji says so.
 - MADE Dec 16 in Benji's own session (he sent a reel, florilla.app "move your thumb to the beat to make a bouquet", and
   asked for a Heartbit one; only the format is borrowed, everything on screen is ours): builder ad "Thumb to the Beat"
   (the REAL builder at myheartbit.app/make and the game it builds, filmed frame by frame with every tap on a beat. In
